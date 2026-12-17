@@ -13,7 +13,7 @@
   --bg:#f3f3f1; --surface:#ffffff; --surface-2:#ebebe8; --line:#d6d6d2; --fg:#2b2b2a; --muted:#6c6c69;
   --brand:#575756; --accent:#0058a5; --accent-fg:#ffffff; --yellow:#ffd500; --red:#e30613;
   --ok:#2e7d4f; --warn:#a86b00; --err:#c4121c; --warn-bg:#fff4d6; --err-bg:#fde7e7; --ok-bg:#e3f2e8;
-  --z1:#0058a5; --z2:#c99a00; --z3:#bc2f27; --z4:#2e7d6b; --z5:#6b4fa0;
+  --z1:#0058a5; --z2:#c99a00; --z3:#bc2f27; --z4:#2e7d6b; --z5:#6b4fa0; --z6:#d9661f; --z7:#b0357a; --z8:#7a5a3a;
   --truck:#e4e4e0; --cell:#ffffff; --sel:#ffd500;
   --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -21,13 +21,13 @@
   --bg:#1c1c1b; --surface:#262625; --surface-2:#30302e; --line:#41413e; --fg:#ececea; --muted:#a3a39f;
   --brand:#cfcfcb; --accent:#4d9be6; --accent-fg:#0d1b2a; --yellow:#ffd500; --red:#ff5a5f;
   --ok:#5cc489; --warn:#f0b23c; --err:#ff6b6b; --warn-bg:#3a2f12; --err-bg:#3d1a1b; --ok-bg:#16301f;
-  --z1:#4d9be6; --z2:#e3b62a; --z3:#e0625a; --z4:#4fb59c; --z5:#a78ad8;
+  --z1:#4d9be6; --z2:#e3b62a; --z3:#e0625a; --z4:#4fb59c; --z5:#a78ad8; --z6:#f08a4b; --z7:#e06aa8; --z8:#c49a6c;
   --truck:#30302e; --cell:#1f1f1e; --sel:#ffd500; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c1c1b; --surface:#262625; --surface-2:#30302e; --line:#41413e; --fg:#ececea; --muted:#a3a39f;
   --brand:#cfcfcb; --accent:#4d9be6; --accent-fg:#0d1b2a; --yellow:#ffd500; --red:#ff5a5f;
   --ok:#5cc489; --warn:#f0b23c; --err:#ff6b6b; --warn-bg:#3a2f12; --err-bg:#3d1a1b; --ok-bg:#16301f;
-  --z1:#4d9be6; --z2:#e3b62a; --z3:#e0625a; --z4:#4fb59c; --z5:#a78ad8;
+  --z1:#4d9be6; --z2:#e3b62a; --z3:#e0625a; --z4:#4fb59c; --z5:#a78ad8; --z6:#f08a4b; --z7:#e06aa8; --z8:#c49a6c;
   --truck:#30302e; --cell:#1f1f1e; --sel:#ffd500; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -101,12 +101,17 @@ details.prm .grid2{margin-top:10px}
 .rl{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;font-size:11px;color:var(--muted);text-align:right;line-height:1.2}
 .rl b{font-size:14px;color:var(--fg)}
 .blk{position:relative;display:flex;gap:4px;border-left:6px solid var(--zc);padding-left:4px;border-radius:3px}
-.blk.r{justify-content:flex-end}
+.blk.r{justify-content:flex-end}.blk.c{justify-content:center}
 .cell{background:var(--cell);border:1px solid var(--line);border-radius:4px;padding:5px 7px;display:flex;flex-direction:column;justify-content:space-between;gap:3px;cursor:pointer;min-width:0;overflow:hidden;text-align:left}
 .cell:hover{border-color:var(--accent)}
 .cell.sel{outline:3px solid var(--sel);outline-offset:-1px}
 .cell .el{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:3px;padding:1px 4px;font-size:12.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:var(--fg)}
 .cell .el:hover{border-color:var(--accent)}
+.cell .el{position:relative;background:color-mix(in srgb,var(--ec,transparent) 20%,transparent);border-left:4px solid var(--ec,transparent);padding-right:30px}
+.cell .el i.cg{position:absolute;right:3px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;line-height:1;padding:2px 4px;border-radius:3px;background:var(--ec);color:#fff}
+.cell{background:color-mix(in srgb,var(--ec,transparent) 14%,var(--cell));border-color:color-mix(in srgb,var(--ec,var(--line)) 55%,var(--line))}
+.cell.tq{border-left:4px solid var(--ec,var(--line));background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ec,transparent) 14%,var(--cell)) 0 8px,var(--surface-2) 8px 10px)}
+.cell .cgt{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 4px;border-radius:3px;background:var(--ec);color:#fff;margin-right:4px}
 .cell .el.on{background:var(--sel);color:#1a1a1a}
 .cell .el span{font-family:var(--mono);font-weight:600;margin-right:4px}
 .cell .el small{font-weight:500;color:var(--muted);font-size:10px}
@@ -120,7 +125,6 @@ details.prm .grid2{margin-top:10px}
 .cell .ly span{font-family:var(--mono);font-weight:600;margin-right:4px}
 .cell .meta{font-size:11px;color:var(--muted);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .tp{font-size:11px;background:var(--surface-2);border-radius:3px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell.tq{background:repeating-linear-gradient(135deg,var(--cell) 0 8px,var(--surface-2) 8px 10px)}
 .cell.pl{border-style:dashed}
 .topband.on{outline:3px solid var(--sel)}
 .topband{border:0;cursor:pointer;z-index:2;position:absolute;left:50%;transform:translate(-50%,-50%);top:52%;max-width:92%;background:var(--zc);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -186,7 +190,7 @@ body.view-muelle .main-grid > aside{display:grid;grid-template-columns:repeat(au
 .mu-mini .cabm{background:var(--brand);color:var(--surface);text-align:center;font-size:10px;font-weight:700;letter-spacing:.14em;border-radius:8px 8px 3px 3px;padding:4px;margin:-4px -4px 2px}
 .mu-mini .tailm{text-align:center;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
 .mu-row{display:flex;gap:3px;position:relative}
-.mu-row.r{justify-content:flex-end}
+.mu-row.r{justify-content:flex-end}.mu-row.c{justify-content:center}
 .mu-cell{border:1px solid var(--line);border-left:4px solid var(--zc);border-radius:3px;background:var(--cell);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;min-width:0;padding:0 2px}
 .mu-cell.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok);border-left-color:var(--ok)}
 .mu-cell.cur{background:var(--sel);color:#1a1a1a;border-color:#1a1a1a}
@@ -395,6 +399,9 @@ body.page-admin .layout, body.page-admin .trz-bar{display:none!important}
     <section class="panel" aria-labelledby="h-veh">
       <h2 id="h-veh">1 · Vehículo</h2>
       <div class="grid2">
+        <div class="seg" id="v-dest" role="group" aria-label="Destino del cargue" style="grid-column:1/-1;display:flex">
+          <button type="button" data-dest="nac" style="flex:1">Nacional · tractomula con planchón</button>
+          <button type="button" data-dest="expo" style="flex:1">Exportación · contenedor</button></div>
         <label class="f" style="grid-column:1/-1">Tipo de vehículo
           <select id="v-tipo"></select></label>
         <label class="f">Largo medido (m) <small id="v-ft"></small>
@@ -431,6 +438,9 @@ body.page-admin .layout, body.page-admin .trz-bar{display:none!important}
       <div class="row">
         <button class="btn sm primary" id="b-photo" type="button" hidden>Cargar foto</button>
         <input id="f-photo" type="file" accept="image/*" multiple hidden>
+        <button class="btn sm primary" id="b-pdf" type="button" title="PDF de la Orden de Cargue impresa desde SAP (una o varias hojas, uno o varios archivos)">Cargar orden de cargue (PDF)</button>
+        <input id="f-pdf" type="file" accept=".pdf,application/pdf" multiple hidden>
+        <button class="btn sm" id="b-paste" type="button" title="Pegar el texto copiado del PDF de la orden de cargue">Pegar texto</button>
         <button class="btn sm" id="b-import" type="button">Importar Excel de SAP</button>
         <input id="f-import" type="file" accept=".xlsx,.xls,.csv" hidden>
         <button class="btn sm" id="b-add" type="button">Agregar línea</button>
@@ -439,14 +449,14 @@ body.page-admin .layout, body.page-admin .trz-bar{display:none!important}
         <button class="btn sm" id="b-clear" type="button">Limpiar</button>
       </div>
       <div id="photo-box" class="stack" style="gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)" hidden></div>
-      <p class="hint" style="margin:0">Con <b>Cargar foto</b> subes fotos de la orden de cargue impresa (una o varias hojas) y Claude lee pedidos, códigos y cantidades para que los revises. El Excel debe traer columnas <b>Pedido</b>, <b>Código</b> y <b>Cantidad</b>. Las líneas de servicio (SV…) se ignoran. <button class="btn sm" id="b-tpl" type="button">Descargar plantilla</button></p>
+      <p class="hint" style="margin:0">Con <b>Cargar orden de cargue (PDF)</b> subes el PDF que imprime SAP: se leen todos los pedidos, clientes, códigos y cantidades, la placa y el conductor; tú solo pones el <b>número en círculo</b> (orden de cargue) de cada pedido. Si no hay PDF, abre la orden en el visor, selecciona todo, copia y usa <b>Pegar texto</b>. Con <b>Cargar foto</b> subes fotos de la orden de cargue impresa (una o varias hojas) y Claude lee pedidos, códigos y cantidades para que los revises. El Excel debe traer columnas <b>Pedido</b>, <b>Código</b> y <b>Cantidad</b>. Las líneas de servicio (SV…) se ignoran. <button class="btn sm" id="b-tpl" type="button">Descargar plantilla</button></p>
       <div class="tbl-wrap" style="max-height:330px;overflow:auto">
         <table class="lines"><thead><tr><th>Pedido</th><th>Código</th><th>Descripción</th><th>Cant.</th><th></th></tr></thead><tbody id="lines-body"></tbody></table>
       </div>
       <datalist id="dl-items"></datalist>
       <div>
-        <h2 style="margin-bottom:6px">Orden de entrega</h2>
-        <p class="hint" style="margin:0 0 8px">Pedidos del mismo cliente van en la misma entrega (mismo N°) y sus unidades se pueden mezclar. Entre entregas distintas: 1 = primera en descargarse (va hacia la cola); la última va en el cabezote.</p>
+        <h2 style="margin-bottom:6px">Orden de cargue</h2>
+        <p class="hint" style="margin:0 0 8px">Es el número en círculo de la orden impresa. <b>1 = lo primero que se carga, contra el cabezote</b> (es lo último que se entrega); luego el 2, el 3… hasta la cola. Pedidos del mismo cliente llevan el mismo número y sus unidades se pueden mezclar.</p>
         <div class="ent-list" id="ent-list"></div>
       </div>
     </section>
@@ -616,7 +626,7 @@ body.page-admin .layout, body.page-admin .trz-bar{display:none!important}
         </section>
       </aside>
     </div>
-    <p class="note">Prototipo para validación con el supervisor de cargue. Reglas incluidas: altura máxima, ancho útil, sin voladizo, placa plana nunca sobre ondulada, moldeados solo sobre láminas o en piso, tanques anidados (+0,15 m) acostados sobre láminas o en posición libre, pedidos del mismo cliente como una sola entrega (unidades mezcladas), entregas distintas en bloques continuos con la última hacia el cabezote, balance izquierda/derecha y aviso de lo que no cabe. Las tolerancias de balance son de referencia; aún no son regla.</p>
+    <p class="note">Reglas incluidas: altura máxima, ancho útil, sin voladizo, placa plana nunca sobre ondulada, moldeados solo sobre láminas o en piso, tanques anidados (+0,15 m) acostados sobre láminas, pedidos del mismo cliente como una sola entrega, orden de cargue del cabezote a la cola, balance izquierda/derecha y aviso de lo que no cabe. Del instructivo de cargue: máximos por arrume de teja (P5 175, P7 150 / #12 140, P10 130), doble arrume con estiba intermedia (100 / P10 70) solo si no cabe a lo largo, placa plana por espesor (4 mm 250 … 20 mm 50), teja castellana 124, altura de placa bajo tanques (vaso 2,6 m, botella 2,9 m) y cantidad de tanques acostados por vehículo. Las tolerancias de balance son de referencia.</p>
   </main>
 </div>
 <main class="adm" id="admin-view" hidden aria-labelledby="adm-h">
@@ -767,6 +777,53 @@ window.Engine = (function () {
     return d.length > 26 ? d.slice(0, 25) + '…' : d;
   }
 
+  /* ---------- Reglas del instructivo de cargue (tabla 3.1.6 Transporte) ----------
+     u1 = máximo con 1 arrume; u2 = máximo de cada arrume cuando van 2 arrumes uno sobre otro (con estiba intermedia). */
+  var PLACA_MAX = [[4, 250], [6, 240], [8, 150], [10, 100], [11, 90], [12, 80], [14, 80], [17, 60], [20, 50]];
+  function instrMax(it) {
+    if (!it) return { u1: 0, u2: 0, src: '' };
+    var d = String(it.desc || '').toUpperCase();
+    if (/^TEJA CAST/.test(d) && (it.tipo === 'L' || it.tipo === 'M')) return { u1: 124, u2: 0, src: 'Teja castellana: máx. 124 por arrume' };
+    if (it.tipo !== 'L') return { u1: 0, u2: 0, src: '' };
+    if (it.sub === 'O') {
+      var m = d.match(/P\s?\.?\s?(\d+)\s*#\s*(\d+)/); if (!m) return { u1: 0, u2: 0, src: '' };
+      var p = +m[1], n = +m[2];
+      if (p === 5) return { u1: 175, u2: 100, src: 'Perfil 5: 175 (1 arrume) / 100 (2 arrumes)' };
+      if (p === 7) return n >= 12 ? { u1: 140, u2: 100, src: 'Perfil 7 #12: 140 (1 arrume) / 100 (2 arrumes)' } : { u1: 150, u2: 100, src: 'Perfil 7: 150 (1 arrume) / 100 (2 arrumes)' };
+      if (p === 10) return { u1: 130, u2: 70, src: 'Perfil 10: 130 (1 arrume) / 70 (2 arrumes)' };
+      return { u1: 0, u2: 0, src: '' };
+    }
+    if (it.sub === 'P') {
+      if (it.across < 0.7 && it.along < 1.3) return { u1: 500, u2: 0, src: 'Placa 1,22 × 0,61: 500 por estiba' };
+      for (var i = 0; i < PLACA_MAX.length; i++) if (it.a <= PLACA_MAX[i][0] + 0.01) return { u1: PLACA_MAX[i][1], u2: 0, src: 'Placa ' + PLACA_MAX[i][0] + ' mm: ' + PLACA_MAX[i][1] + ' por estiba' };
+    }
+    return { u1: 0, u2: 0, src: '' };
+  }
+  /* Tanques: tipo y referencia para las tablas del instructivo */
+  function tankRef(it) {
+    var d = String(it && it.desc || '').toUpperCase(), lt = (d.match(/(\d{3,4})\s*L\b/) || d.match(/(\d{3,4})\s*L/) || [])[1];
+    if (/SEPTICO|ANAEROB/.test(d)) return { kind: 'septico', ref: '' };
+    if (/BOTELLA/.test(d)) return { kind: 'botella', ref: 'botella1100' };
+    if (/BEBEDERO/.test(d)) return { kind: 'vaso', ref: lt === '250' ? 'bebedero250' : '' };
+    return { kind: 'vaso', ref: lt ? 'vaso' + lt : '' };
+  }
+  // Altura máxima del arrume de placa debajo de tanques acostados (un piso de tanques)
+  var TANK_PLACA_MAX = { vaso: 2.6, botella: 2.9, septico: 2.6 };
+  var TANK_PLACA_2PISOS = 2.0; // con dos pisos de tanques encima, la placa debajo va hasta 2,0 m
+  // Cantidad máxima de tanques acostados por tipo de vehículo (una sola referencia)
+  var TANK_VEH_MAX = {
+    bebedero250: { turbo: 111, sencillo: 148, dobletroque: 170, tractomula: 280 },
+    vaso250: { turbo: 90, sencillo: 120, dobletroque: 142, tractomula: 240 },
+    vaso500: { turbo: 84, sencillo: 118, dobletroque: 140, tractomula: 240 },
+    vaso1000: { turbo: 20, sencillo: 28, dobletroque: 35, tractomula: 58 },
+    vaso2000: { turbo: 9, sencillo: 13, dobletroque: 15, tractomula: 28 },
+    botella1100: { turbo: 6, sencillo: 8, dobletroque: 10, tractomula: 16 }
+  };
+  var TANK_REF_NAME = { bebedero250: 'Bebedero 250 L', vaso250: 'T. vaso 250 L', vaso500: 'T. vaso 500 L', vaso1000: 'T. vaso 1000 L', vaso2000: 'T. vaso 2000 L', botella1100: 'T. botella 1100 L' };
+  function groupPlacaMax(g) {
+    var m = Infinity; g.tanks.forEach(function (t) { var k = tankRef(t.it).kind; m = Math.min(m, TANK_PLACA_MAX[k] || 2.6); }); return m;
+  }
+
   /* ---------- Utilidades ---------- */
   function r2(x) { return Math.round(x * 100) / 100; }
   function sum(a, f) { var s = 0; for (var i = 0; i < a.length; i++) s += f(a[i]); return s; }
@@ -804,7 +861,7 @@ window.Engine = (function () {
       }
     });
     var zones = Object.keys(zonesMap).map(function (k) { return zonesMap[k]; })
-      .sort(function (a, b) { return b.entrega - a.entrega; }); // última entrega primero = cabezote
+      .sort(function (a, b) { return a.entrega - b.entrega; }); // orden de cargue 1 = primero en cargarse, contra el cabezote
     return { zones: zones, issues: issues };
   }
 
@@ -826,12 +883,18 @@ window.Engine = (function () {
     while (h > 1 && unitsH(it, h) > avail + EPS) h--;
     return h;
   }
-  function maxUnits(it, veh) { var h = maxByHeight(it, veh.Hs); return it.maxU > 0 ? Math.min(h, it.maxU) : h; }
+  /* Doble arrume (instructivo): dos arrumes uno sobre otro con estiba intermedia de remonte y soporte; cada uno con máx. it.maxU2.
+     Solo se usa cuando el cargue no cabe a lo largo con arrumes sencillos (DBL lo activa compute). */
+  var DBL = false;
+  function midH(it) { return stbOf(it).base > 0 ? stbOf(it).base : 0.12; }
+  function singleCap(it, veh) { var h = maxByHeight(it, veh.Hs); return it.maxU > 0 ? Math.min(h, it.maxU) : h; }
+  function dblCap(it, veh) { return DBL && it.maxU2 > 0 ? Math.min(2 * it.maxU2, maxByHeight(it, veh.Hs - midH(it))) : 0; }
+  function maxUnits(it, veh) { return Math.max(singleCap(it, veh), dblCap(it, veh)); }
   function stBase(c) { return c.layers && c.layers.length ? (c.layers[0].est || 0) : 0; } // la estiba la define el nivel de abajo
   /* Cuántas estibas lleva una posición: si el tipo trae largo/ancho, las que hagan falta para cubrir el arrume; si no, una */
   function palCount(len, across, el, ea) { return (el > 0 ? Math.ceil(len / el - 1e-6) : 1) * (ea > 0 ? Math.ceil(across / ea - 1e-6) : 1); }
   function palletsOf(c) {
-    if (c.kind === 'arrume') { var l0 = c.layers[0]; return l0 && l0.est > 0 ? { n: palCount(c.len, c.across, l0.el, l0.ea), t: l0.en || 'Estiba' } : null; }
+    if (c.kind === 'arrume') { var l0 = c.layers[0], nm = c.layers.filter(function (l) { return l.mid > 0; }).length; return l0 && l0.est > 0 ? { n: palCount(c.len, c.across, l0.el, l0.ea) * (1 + nm), t: l0.en || 'Estiba', mid: nm } : null; }
     if (c.kind === 'pilas') { var s = c.slots.filter(function (x) { return x.est > 0; })[0]; return s ? { n: palCount(c.len, c.across, s.el, s.ea), t: s.en || 'Estiba' } : null; }
     return null;
   }
@@ -843,28 +906,41 @@ window.Engine = (function () {
   function layersH(c) { return sum(c.layers, function (l) { return l.h; }); }
   function unitsOf(s) { return sum(s.layers, function (l) { return l.q; }); }
   function capOf(s) { var c = 0; s.layers.forEach(function (l) { if (l.mx > 0) c = c ? Math.min(c, l.mx) : l.mx; }); return c; }
-  function makeStacks(line, n) {
+  function hasMid(c) { return c.layers.some(function (l) { return l.mid > 0; }); }
+  // Tramos de un arrume: se corta en cada estiba intermedia. Con 2 o más tramos cada uno usa el máximo de doble arrume.
+  function tiers(c) {
+    var out = [[]]; c.layers.forEach(function (l, i) { if (i > 0 && l.mid > 0) out.push([]); out[out.length - 1].push(l); });
+    var dbl = out.length > 1;
+    return out.map(function (ls) {
+      var cap = 0; ls.forEach(function (l) { var m = dbl && l.mx2 > 0 ? l.mx2 : l.mx; if (m > 0) cap = cap ? Math.min(cap, m) : m; });
+      return { layers: ls, q: sum(ls, function (l) { return l.q; }), cap: cap, dbl: dbl };
+    });
+  }
+  function makeStacks(line, n, veh) {
     var qty = line.qty; if (qty <= 0) return [];
-    var s = Math.ceil(qty / n);
-    if (s > 20) { var s10 = Math.ceil(s / 10) * 10; if ((n - 1) * s10 < qty && !(line.it.maxU > 0 && s10 > line.it.maxU)) s = s10; }
+    var s = Math.ceil(qty / n), cap = maxUnits(line.it, veh);
+    if (s > 20) { var s10 = Math.ceil(s / 10) * 10; if ((n - 1) * s10 < qty && s10 <= cap) s = s10; }
     var out = [], rem = qty;
     while (rem > 0) {
       var q = Math.min(s, rem); rem -= q;
-      out.push(stackOf(line, q, q < s));
+      out.push(stackOf(line, q, q < s, veh));
     }
     return out;
   }
-  function layerOf(line, q) {
+  function layerOf(line, q, mid) {
     var it = line.it;
-    return { cod: line.cod, name: shortName(it), mx: it.maxU || 0, q: q, h: unitsH(it, q), kg: q * it.kg, len: it.along, across: it.across, sub: it.sub, noBase: it.noBase, entrega: line.entrega,
+    return { cod: line.cod, name: shortName(it), mx: it.maxU || 0, mx2: it.maxU2 || 0, q: q, h: unitsH(it, q) + (mid || 0), mid: mid || 0, kg: q * it.kg, len: it.along, across: it.across, sub: it.sub, noBase: it.noBase, entrega: line.entrega,
       est: stbOf(it).base, ec: stbOf(it).cada, es: stbOf(it).sep, en: stbOf(it).n || '', el: stbOf(it).l || 0, ea: stbOf(it).w || 0 };
   }
-  function stackOf(line, q, partial) {
-    return { kind: 'arrume', layers: [layerOf(line, q)], len: line.it.along, across: line.it.across, partial: partial, entrega: line.entrega, top: [] };
+  function stackOf(line, q, partial, veh) {
+    var it = line.it, layers;
+    if (veh && DBL && it.maxU2 > 0 && q > singleCap(it, veh)) { var q1 = Math.ceil(q / 2); layers = [layerOf(line, q1), layerOf(line, q - q1, midH(it))]; }
+    else layers = [layerOf(line, q)];
+    return { kind: 'arrume', layers: layers, len: it.along, across: it.across, partial: partial, entrega: line.entrega, top: [] };
   }
   function cellH(c) {
     if (c.kind === 'arrume') return stBase(c) + layersH(c);
-    if (c.kind === 'tanques') return c.group.diam;
+    if (c.kind === 'tanques') return c.group.h || c.group.diam;
     if (c.kind === 'pilas') return c.slots.length ? Math.max.apply(null, c.slots.map(function (s) { return s.h + (s.est || 0); })) : 0;
     return 0;
   }
@@ -883,9 +959,9 @@ window.Engine = (function () {
       .sort(function (a, b) { return b.len - a.len || cellH(b) - cellH(a); });
     var gone = new Set();
     for (var i = 0; i < parts.length; i++) {
-      var base = parts[i]; if (gone.has(base)) continue;
+      var base = parts[i]; if (gone.has(base) || hasMid(base)) continue;
       for (var j = i + 1; j < parts.length; j++) {
-        var t = parts[j]; if (gone.has(t) || t === base) continue;
+        var t = parts[j]; if (gone.has(t) || t === base || hasMid(t)) continue;
         if (t.len > base.len + EPS || t.across > base.across + 0.05) continue;
         var tIsP = t.layers.every(function (l) { return l.sub === 'P'; }), under = tIsP && hasO(base);
         // una sola estiba: la del nivel que queda abajo
@@ -950,7 +1026,29 @@ window.Engine = (function () {
   }
   function groupLabel(g) {
     var c = {}; g.tanks.forEach(function (t) { var n = shortName(t.it); c[n] = (c[n] || 0) + 1; });
-    return Object.keys(c).map(function (k) { return c[k] + '× ' + k; }).join(' + ');
+    return Object.keys(c).map(function (k) { return c[k] + '× ' + k; }).join(' + ') +
+      (g.rows > 1 ? ' · ' + g.rows + ' filas' : '') + (g.pisos > 1 ? ' · ' + g.pisos + ' pisos' : '');
+  }
+  /* Unidad de tanques: varios grupos anidados en filas (lado a lado) y pisos (uno sobre otro).
+     subs = [{ g, r, p }]; diam = diámetro de la fila más gruesa; h = alto total; across = ancho total. */
+  function tankUnit(g, entrega) {
+    var u = { tanks: [], subs: [], rows: 0, pisos: 0, diam: g.diam, h: 0, across: 0, len: 0, kg: 0, entrega: entrega };
+    unitPut(u, g, 0, 0); return u;
+  }
+  function unitPut(u, g, r, p) {
+    u.subs.push({ g: g, r: r, p: p }); u.tanks = u.tanks.concat(g.tanks); u.kg += g.kg;
+    u.rows = Math.max(u.rows, r + 1); u.pisos = Math.max(u.pisos, p + 1);
+    u.across = r2(u.rows * u.diam); u.h = r2(u.pisos * u.diam); u.len = Math.max(u.len, g.len); u.label = groupLabel(u);
+  }
+  // Primer hueco libre: llena primero las filas del piso de abajo y luego sube de piso
+  function unitSlot(u, maxR, maxP) {
+    for (var p = 0; p < maxP; p++) for (var r = 0; r < maxR; r++) {
+      if (!u.subs.some(function (s) { return s.r === r && s.p === p; })) {
+        if (p > 0 && !u.subs.some(function (s) { return s.r === r && s.p === p - 1; })) continue; // un piso solo encima de otro tanque
+        return { r: r, p: p };
+      }
+    }
+    return null;
   }
 
   /* ---------- Layout de una configuración ---------- */
@@ -959,37 +1057,105 @@ window.Engine = (function () {
     prep.zones.forEach(function (z) {
       var stacks = [];
       Object.keys(z.lam).forEach(function (k) {
-        var line = z.lam[k]; if (line.qty > 0) stacks = stacks.concat(makeStacks(line, cfg[k]));
+        var line = z.lam[k]; if (line.qty > 0) stacks = stacks.concat(makeStacks(line, cfg[k], veh));
       });
       stacks = mergePartials(stacks, veh);
       var zb = pairBlocks(stacks, veh, z.entrega);
 
       // Tanques
-      nestGroups(z.tanks, prm).forEach(function (g) {
+      // Pueden ir encima de arrumes de lámina de esta entrega o de una que se cargó antes (número menor): quedan arriba y
+      // se bajan primero. Se acomodan en filas lado a lado y, si la altura lo permite, en un segundo piso.
+      function topBase(b) { return b.cells.length && b.cells.every(function (c) { return c.kind === 'arrume' && !c.layers[c.layers.length - 1].noBase && !(c.top && c.top.length); }); }
+      var cands = zb.concat(blocks.slice().reverse()); // primero los de esta entrega, luego los más cercanos a la cola
+      // los grupos anidados no deben ser más largos que el arrume más largo disponible, para que puedan ir encima
+      var lamMax = Math.max.apply(null, cands.filter(function (b) { return topBase(b) && (!b.top || b.top.entrega === z.entrega); }).map(blockLen).concat([0]));
+      var prmT = lamMax > 0 ? { nest: prm.nest, maxNest: Math.max(Math.min(prm.maxNest, lamMax), 0.01) } : prm;
+      function topFit(b, g, maxP) {
+        if (!topBase(b)) return null;
+        var u = b.top ? b.top.group : null;
+        if (u && (b.top.entrega !== z.entrega || g.diam > u.diam + EPS)) return null;
+        if (g.len > blockLen(b) + EPS) return null;
+        var d = u ? u.diam : g.diam, acr = sum(b.cells, function (c) { return c.across; });
+        var maxR = Math.floor((Math.min(veh.W, acr + 0.15) + EPS) / d); if (maxR < 1) return null;
+        var mh = Math.max.apply(null, b.cells.map(cellH));
+        var pm = Math.min(groupPlacaMax(g), u ? groupPlacaMax(u) : Infinity);
+        if (mh > pm + EPS) return null; // instructivo: altura máx. de la placa debajo según el tipo de tanque
+        var s = u ? unitSlot(u, maxR, maxP) : { r: 0, p: 0 }; if (!s) return null;
+        if (s.p > 0 && mh > TANK_PLACA_2PISOS + EPS) return null; // con dos pisos de tanques la placa debajo va hasta 2,0 m
+        var top = mh + (s.p + 1) * d; if (top > veh.Ht + EPS) return null;
+        return { b: b, u: u, s: s, h: top };
+      }
+      // Partir un grupo anidado para que quepa en un largo dado: [los primeros k tanques, el resto]
+      function splitGroup(g, maxLen) {
+        var k = 0; while (k < g.tanks.length && g.tanks[0].alto + k * prmT.nest <= maxLen + EPS) k++;
+        if (k < 1 || k >= g.tanks.length) return null;
+        function mk(ts) { return { tanks: ts, len: r2(ts[0].alto + (ts.length - 1) * prmT.nest), diam: ts[0].diam, h: ts[0].diam, kg: sum(ts, function (t) { return t.kg; }) }; }
+        return [mk(g.tanks.slice(0, k)), mk(g.tanks.slice(k))];
+      }
+      var queue = nestGroups(z.tanks, prmT), floorQ = [];
+      while (queue.length) placeGroup(queue.shift());
+      // Lo que va al piso: bloques llenos (filas × pisos) y el último bloque con grupos parejos y más cortos,
+      // para que ocupe el menor largo posible en vez de dejar un grupo largo solo.
+      if (floorQ.length) {
+        var ft = [].concat.apply([], floorQ.map(function (g) { return g.tanks; }));
+        var fg = nestGroups(ft, prmT), d0 = fg[0].diam;
+        var per = Math.max(1, Math.floor((veh.W + EPS) / d0)) * Math.max(1, Math.floor((veh.Ht + EPS) / d0));
+        var full = Math.floor(fg.length / per) * per;
+        if (fg.length > full && full >= 0) {
+          var tail = [].concat.apply([], fg.slice(full).map(function (g) { return g.tanks; }));
+          var k = Math.ceil(tail.length / per), mx = tail[0].alto + (k - 1) * prmT.nest;
+          var tg = nestGroups(tail, { nest: prmT.nest, maxNest: Math.min(prmT.maxNest, mx) });
+          if (tg.length <= per) fg = fg.slice(0, full).concat(tg);
+        }
+        fg.forEach(function (g) { g.label = groupLabel(g); floorPlace(g); });
+      }
+      function placeGroup(g) {
         g.label = groupLabel(g);
-        // a) encima de arrumes de la misma entrega
-        var best = null, bestH = 1e9;
-        zb.forEach(function (b) {
-          if (b.top) return;
-          if (!b.cells.every(function (c) { return c.kind === 'arrume' && !c.layers[c.layers.length - 1].noBase && !(c.top && c.top.length); })) return;
-          var acr = sum(b.cells, function (c) { return c.across; });
-          if (acr < g.diam - 0.15) return;
-          if (g.len > blockLen(b) + EPS) return;
-          var mh = Math.max.apply(null, b.cells.map(cellH));
-          if (mh + g.diam > veh.Ht + EPS) return;
-          if (mh < bestH) { bestH = mh; best = b; }
+        // a) encima de arrumes: primero un solo piso (esta entrega, luego anteriores); después segundo piso.
+        //    Si el grupo es más largo que el arrume libre, se parte y lo que sobra sigue buscando sitio.
+        var best = null;
+        [1, 2].some(function (maxP) {
+          [zb, cands.slice(zb.length)].some(function (set) {
+            set.forEach(function (b) {
+              var f = topFit(b, g, maxP);
+              if (!f && g.len > blockLen(b) + EPS) {
+                var sp = splitGroup(g, blockLen(b));
+                if (sp && (f = topFit(b, sp[0], maxP))) f.split = sp;
+              }
+              if (!f) return;
+              f.sc = f.h + (f.split ? 0.02 : 0) + (f.u ? 0 : 0.001); // más bajo; sin partir; completar una fila ya empezada
+              if (!best || f.sc < best.sc) best = f;
+            });
+            return !!best;
+          });
+          return !!best;
         });
-        if (best) { best.top = { kind: 'tanques', entrega: z.entrega, group: g, len: g.len, h: g.diam, kg: g.kg, label: g.label }; return; }
+        if (best) {
+          if (best.split) { g = best.split[0]; g.label = groupLabel(g); queue.unshift(best.split[1]); }
+          if (best.u) { unitPut(best.u, g, best.s.r, best.s.p); best.b.top.len = best.u.len; best.b.top.h = best.u.h; best.b.top.kg = best.u.kg; best.b.top.label = best.u.label; }
+          else { var u = tankUnit(g, z.entrega); best.b.top = { kind: 'tanques', entrega: z.entrega, group: u, len: u.len, h: u.h, kg: u.kg, label: u.label }; }
+          return;
+        }
         if (g.diam > veh.Ht + EPS || g.diam > veh.W + EPS) { unplaced.push({ type: 'tanques', label: g.label, kg: g.kg, entrega: z.entrega, why: 'el tanque no cabe por altura o ancho' }); return; }
-        // b) piso libre en bloques de la entrega
-        var cellT = { kind: 'tanques', group: g, across: g.diam, len: g.len, entrega: z.entrega, top: [] };
+        floorQ.push(g);
+      }
+      function floorPlace(g) {
+        // b) piso libre al lado, en bloques de la entrega (otra fila de tanques)
         for (var i = 0; i < zb.length; i++) {
           var b = zb[i];
           if (b.top) continue;
-          if (freeW(b, veh) + EPS >= g.diam && (g.len <= blockLen(b) + EPS || b.cells.every(function (c) { return c.kind !== 'arrume'; }))) { b.cells.push(cellT); return; }
+          if (freeW(b, veh) + EPS >= g.diam && (g.len <= blockLen(b) + EPS || b.cells.every(function (c) { return c.kind !== 'arrume'; }))) { var u1 = tankUnit(g, z.entrega); b.cells.push({ kind: 'tanques', group: u1, across: u1.across, len: u1.len, entrega: z.entrega, top: [] }); return; }
         }
-        zb.push({ entrega: z.entrega, cells: [cellT], top: null });
-      });
+        // c) segundo piso sobre tanques que ya están en el piso (si la altura lo permite)
+        for (var j = 0; j < zb.length; j++) {
+          var bj = zb[j]; if (bj.top) continue;
+          var cj = bj.cells.filter(function (c) { return c.kind === 'tanques' && c.group.subs && g.diam <= c.group.diam + EPS && g.len <= blockLen(bj) + EPS; })
+            .filter(function (c) { var s = unitSlot(c.group, 1, 9); return s && (s.p + 1) * c.group.diam <= veh.Ht + EPS; })[0];
+          if (cj) { var sj = unitSlot(cj.group, 1, 9); unitPut(cj.group, g, sj.r, sj.p); cj.len = cj.group.len; return; }
+        }
+        var u2 = tankUnit(g, z.entrega);
+        zb.push({ entrega: z.entrega, cells: [{ kind: 'tanques', group: u2, across: u2.across, len: u2.len, entrega: z.entrega, top: [] }], top: null });
+      }
 
       // Moldeados (pilas)
       Object.keys(z.piles).forEach(function (k) {
@@ -1014,7 +1180,7 @@ window.Engine = (function () {
         var per = Math.min(capP, Math.max(1, Math.floor((veh.Hs - pb + EPS) / pitch)));
         // b) piso libre en bloques existentes
         zb.forEach(function (b) {
-          if (rem <= 0) return;
+          if (rem <= 0 || b.top) return; // no al lado de arrumes que llevan tanques encima (los tanques cubren todo el ancho)
           var fw = freeW(b, veh), cols = Math.floor((fw + 0.02) / w), rows = Math.floor((blockLen(b) + EPS) / l);
           if (cols < 1 || rows < 1) return;
           var c = { kind: 'pilas', across: Math.min(fw, cols * w), len: rows * l, slots: [], entrega: z.entrega, top: [], cap: cols * rows };
@@ -1048,21 +1214,23 @@ window.Engine = (function () {
         if (L > R) b.cells.reverse();
       }
       var acr = sum(b.cells, function (c) { return c.across; });
-      b.align = (acr < veh.W - 0.3 && L > R) ? 'R' : 'L';
+      // solo tanques en el piso: van centrados (así no cargan a un lado)
+      b.align = b.cells.every(function (c) { return c.kind === 'tanques'; }) && acr < veh.W - 0.1 ? 'C' : (acr < veh.W - 0.3 && L > R) ? 'R' : 'L';
       var m = metricsBlockSides(b, veh); L += m.L; R += m.R;
     });
   }
+  function alignOff(b, W, acr) { return b.align === 'R' ? Math.max(0, W - acr) : b.align === 'C' ? Math.max(0, W - acr) / 2 : 0; }
   function metricsBlockSides(b, veh) {
     var x = 0, L = 0, R = 0, half = veh.W / 2;
     var acr = sum(b.cells, function (c) { return c.across; });
-    var off = b.align === 'R' ? Math.max(0, veh.W - acr) : 0;
+    var off = alignOff(b, veh.W, acr);
     b.cells.forEach(function (c) {
       var k = cellKg(c), a0 = off, a1 = off + c.across; off = a1;
       var inL = Math.max(0, Math.min(a1, half) - a0), frac = c.across > 0 ? inL / c.across : 0.5;
       L += k * frac; R += k * (1 - frac);
     });
     if (b.top) {
-      var center = (b.align === 'R' ? Math.max(0, veh.W - acr) : 0) + acr / 2, h0 = center - b.top.h / 2, h1 = center + b.top.h / 2;
+      var tw = b.top.group.across || b.top.h, center = alignOff(b, veh.W, acr) + acr / 2, h0 = center - tw / 2, h1 = center + tw / 2;
       var inL2 = Math.max(0, Math.min(h1, half) - h0), f2 = inL2 / (h1 - h0);
       L += b.top.kg * f2; R += b.top.kg * (1 - f2);
     }
@@ -1109,12 +1277,54 @@ window.Engine = (function () {
       tk = totalKgOf(prep);
     }
     // 2) Longitud
-    var cfg = minCfg(), lay = layout(prep, cfg, veh, prm); guard = 0;
-    while (lay.length > veh.L + EPS && guard++ < 200) {
-      var h2 = heaviest();
-      if (!h2) break;
-      reduce(h2, Math.min(h2.qty, maxUnits(h2.it, veh)), 'no cabe en el largo del vehículo');
-      cfg = minCfg(); lay = layout(prep, cfg, veh, prm);
+    var cfg, lay, p0 = pending.length, q0 = lines.map(function (ln) { return ln.qty; });
+    var t0 = prep.zones.map(function (z) { return z.tanks.slice(); });
+    function dropTank(ent) {
+      var z = prep.zones.filter(function (x) { return x.entrega === ent && x.tanks.length; })[0];
+      if (!z) z = prep.zones.filter(function (x) { return x.tanks.length; }).pop();
+      if (!z) return false;
+      var tk = z.tanks.pop(), pd = pending.slice(p0).filter(function (p) { return p.tank && p.cod === tk.cod && p.entrega === z.entrega; })[0];
+      if (pd) { pd.qty++; pd.kg += tk.kg; if (pd.pedidos.indexOf(tk.pedido) < 0) pd.pedidos += ', ' + tk.pedido; }
+      else pending.push({ cod: tk.cod, desc: tk.it.desc, qty: 1, kg: tk.kg, entrega: z.entrega, pedidos: tk.pedido, why: 'no cabe en el largo del vehículo', tank: true });
+      return true;
+    }
+    function fitLength() {
+      cfg = minCfg(); lay = layout(prep, cfg, veh, prm); var g2 = 0;
+      while (lay.length > veh.L + EPS && g2++ < 800) {
+        // si hay tanques en el piso, son los que más largo ocupan por kg: se quitan primero (de la entrega más cerca de la cola)
+        var fb = lay.blocks.filter(function (b) { return b.cells.some(function (c) { return c.kind === 'tanques'; }); }).pop();
+        if (fb && dropTank(fb.entrega)) { cfg = minCfg(); lay = layout(prep, cfg, veh, prm); continue; }
+        var h2 = heaviest();
+        if (!h2) { if (!dropTank(-1)) break; }
+        else reduce(h2, Math.min(h2.qty, maxUnits(h2.it, veh)), 'no cabe en el largo del vehículo');
+        cfg = minCfg(); lay = layout(prep, cfg, veh, prm);
+      }
+      // devolver lo que sí cabe de lo que se quitó (se quita por arrumes completos)
+      for (var pi = pending.length - 1; pi >= p0; pi--) {
+        var pd = pending[pi], ln = lines.filter(function (x) { return x.cod === pd.cod && x.entrega === pd.entrega; })[0];
+        if (!ln) continue;
+        for (var step = pd.qty; step >= 1 && pd.qty > 0; step = Math.floor(step / 2)) {
+          step = Math.min(step, pd.qty); ln.qty += step;
+          var c2 = minCfg(), l2 = layout(prep, c2, veh, prm);
+          if (l2.length <= veh.L + EPS && l2.unplaced.length <= lay.unplaced.length) { cfg = c2; lay = l2; pd.qty -= step; pd.kg = pd.qty * ln.it.kg; step = step * 2; }
+          else ln.qty -= step;
+        }
+        if (!(pd.qty > 0)) pending.splice(pi, 1);
+      }
+      return sum(pending.slice(p0), function (p) { return p.qty; });
+    }
+    DBL = false;
+    var leftA = fitLength();
+    if (leftA > 0 && lines.some(function (ln) { return ln.it.maxU2 > 0; })) {
+      // no cupo todo con arrumes sencillos: probar doble arrume (instructivo) y quedarse con el que deje menos por fuera
+      var A = { cfg: cfg, lay: lay, pend: pending.slice(p0).map(function (p) { return Object.assign({}, p); }), qty: lines.map(function (ln) { return ln.qty; }), tanks: prep.zones.map(function (z) { return z.tanks.slice(); }) };
+      pending.length = p0; lines.forEach(function (ln, i) { ln.qty = q0[i]; }); prep.zones.forEach(function (z, i) { z.tanks = t0[i].slice(); });
+      DBL = true;
+      var leftB = fitLength();
+      if (leftB >= leftA) {
+        DBL = false; cfg = A.cfg; lay = A.lay; pending.length = p0; A.pend.forEach(function (p) { pending.push(p); });
+        lines.forEach(function (ln, i) { ln.qty = A.qty[i]; }); prep.zones.forEach(function (z, i) { z.tanks = A.tanks[i]; });
+      }
     }
     // 3) Repartir arrumes a lo largo del vehículo (distribuye peso y baja alturas).
     //    Con "menos estibas" no se reparten las referencias que llevan estiba: cada arrume extra es una estiba más.
@@ -1147,7 +1357,7 @@ window.Engine = (function () {
     });
     lay.blocks.forEach(function (b) { b.cells.forEach(function (c) { if (c.kind === 'pilas') { var p = palletsOf(c); if (p) palNaive += p.n; } }); });
     return {
-      veh: veh, prm: prm, blocks: lay.blocks, pending: pending, issues: issues, palNaive: palNaive,
+      veh: veh, prm: prm, blocks: lay.blocks, pending: pending, issues: issues, palNaive: palNaive, dbl: DBL,
       zones: prep.zones.map(function (z) { return { entrega: z.entrega, pedidos: z.pedidos }; })
     };
   }
@@ -1174,8 +1384,10 @@ window.Engine = (function () {
               alerts.push({ lv: 'error', msg: 'Posición ' + tag + ': hay placa plana encima de teja ondulada.' });
             if (c.layers[k - 1].noBase) alerts.push({ lv: 'error', msg: 'Posición ' + tag + ': hay producto encima de un moldeado o base restringida.' });
           }
-          var cp = capOf(c), uu = unitsOf(c);
-          if (cp && uu > cp) alerts.push({ lv: 'error', msg: 'Posición ' + tag + ': el arrume tiene ' + fmtN(uu) + ' unidades y el máximo permitido es ' + fmtN(cp) + '.' });
+          tiers(c).forEach(function (t, ti, all) {
+            if (t.cap && t.q > t.cap) alerts.push({ lv: 'error', msg: 'Posición ' + tag + ': ' + (t.dbl ? 'el arrume ' + (ti + 1) + ' de ' + all.length + ' (doble arrume) tiene ' : 'el arrume tiene ') + fmtN(t.q) + ' unidades y el máximo permitido es ' + fmtN(t.cap) + (t.dbl ? ' por arrume cuando van dos' : '') + '.' });
+          });
+          if (c.layers[0].mid > 0) alerts.push({ lv: 'warn', msg: 'Posición ' + tag + ': el nivel de abajo tiene estiba intermedia; debería ir sobre otro arrume.' });
         }
         (c.slots || []).concat(c.top || []).forEach(function (s) {
           if (s.mx > 0 && s.q > s.mx) alerts.push({ lv: 'error', msg: 'Posición ' + tag + ': la pila de ' + fmtN(s.q) + ' ' + s.name + ' supera el máximo de ' + fmtN(s.mx) + ' unidades.' });
@@ -1183,36 +1395,58 @@ window.Engine = (function () {
         if (c.kind === 'tanques') tankCap(c.group, tag, alerts);
         seq.push(c.entrega);
         var mix = {}; (c.layers || c.slots || []).concat(c.top || []).forEach(function (x) { if (x.entrega != null) mix[x.entrega] = 1; });
-        if (Object.keys(mix).length > 1) alerts.push({ lv: 'warn', msg: 'Posición ' + tag + ': mezcla unidades de entregas distintas.' });
+        if (Object.keys(mix).length > 1) alerts.push({ lv: 'warn', msg: 'Posición ' + tag + ': mezcla unidades de cargues distintos.' });
       });
       if (b.top) {
         tankCap(b.top.group, String(n), alerts);
         var mh = Math.max.apply(null, b.cells.map(cellH).concat([0]));
         if (mh + b.top.h > veh.Ht + 0.005) alerts.push({ lv: 'error', msg: 'Posición ' + n + ': los tanques encima llegan a ' + r2(mh + b.top.h) + ' m (máx. ' + veh.Ht + ' m con tanques).' });
+        var pm = Math.min(groupPlacaMax(b.top.group), b.top.group.pisos > 1 ? TANK_PLACA_2PISOS : Infinity);
+        if (mh > pm + 0.005) alerts.push({ lv: 'error', msg: 'Posición ' + n + ': la placa debajo de los tanques mide ' + r2(mh) + ' m y el instructivo permite máx. ' + pm + ' m para ese tipo de tanque.' });
         if (b.cells.some(function (c) { return c.top && c.top.length; }))
           alerts.push({ lv: 'error', msg: 'Posición ' + n + ': hay tanques encima de moldeados.' });
         if (b.cells.some(function (c) { return c.kind !== 'arrume' || c.layers[c.layers.length - 1].noBase; }))
           alerts.push({ lv: 'error', msg: 'Posición ' + n + ': los tanques quedaron sobre algo que no es lámina.' });
-        seq.push(b.top.entrega);
+        // los tanques de encima quedan accesibles: pueden ser de un cargue posterior al de las láminas de abajo, nunca de uno anterior
+        var be = Math.min.apply(null, b.cells.map(function (c) { return c.entrega; }));
+        if (b.top.entrega < be) alerts.push({ lv: 'warn', msg: 'Posición ' + n + ': los tanques del cargue ' + b.top.entrega + ' quedaron encima de láminas del cargue ' + be + ', que se carga después.' });
+        else if (b.top.entrega > be) alerts.push({ lv: 'info', msg: 'Posición ' + n + ': los tanques del cargue ' + b.top.entrega + ' van encima de las láminas del cargue ' + be + '. Se suben al final y se bajan antes de descargar esas láminas.' });
       }
     });
+    tankVehCheck(plan, alerts);
+    if (veh.dest === 'expo' && plan.blocks.length) {
+      alerts.push({ lv: 'info', msg: 'Exportación (contenedor): usar estibas tratadas con sello ICA, del tamaño de cada producto. El alto lo limita el techo del contenedor (' + veh.Ht + ' m).' });
+      alerts.push({ lv: 'info', msg: 'Exportación: poner palos de madera entre las estibas de placa ondulada o pintada para que los arrumes no se desplacen. Embalaje según PRC-IT-14 (strech, esquineros, zuncho).' });
+    }
     var lk = looseKg(plan.issues); kg += lk; L += lk / 2; R += lk / 2;
     if (x > veh.L + 0.005) alerts.push({ lv: 'error', msg: 'El trazo ocupa ' + r2(x) + ' m y el vehículo tiene ' + r2(veh.L) + ' m. No se permite voladizo.' });
     if (kg > veh.maxKg + 0.5) alerts.push({ lv: 'error', msg: 'El peso cargado (' + fmtKg(kg) + ') supera la capacidad (' + fmtKg(veh.maxKg) + ').' });
-    // Orden de entregas (cabezote = última entrega)
-    var maxSeen = Infinity, broken = false;
-    for (var i = 0; i < seq.length; i++) { if (seq[i] > maxSeen) broken = true; maxSeen = Math.min(maxSeen, seq[i]); }
-    if (broken) alerts.push({ lv: 'warn', msg: 'Las entregas quedaron mezcladas: una entrega posterior está más cerca de la cola que una anterior. Habría que descargar para sacar unidades.' });
+    // Orden de cargue: del cabezote a la cola los números deben ir 1, 2, 3…
+    var maxSeen = -Infinity, broken = false;
+    for (var i = 0; i < seq.length; i++) { if (seq[i] < maxSeen) broken = true; maxSeen = Math.max(maxSeen, seq[i]); }
+    if (broken) alerts.push({ lv: 'warn', msg: 'El orden de cargue quedó mezclado: un pedido que se entrega antes quedó más cerca del cabezote que uno que se entrega después. Habría que descargar para sacar unidades.' });
     var sideDiff = kg > 0 ? Math.abs(L - R) / kg : 0;
     if (sideDiff > prm.tolSide) alerts.push({ lv: 'warn', msg: 'Desbalance lateral de ' + Math.round(sideDiff * 100) + ' % (referencia: ' + Math.round(prm.tolSide * 100) + ' %).' });
     var used = x, cg = kg > 0 ? mom / kg : 0;
-    plan.pending.forEach(function (p) { alerts.push({ lv: 'warn', msg: 'Sugerencia no cargar: ' + (p.group ? p.desc : (fmtN(p.qty) + ' und ' + p.desc)) + ' (entrega ' + p.entrega + ') — ' + p.why + '.' }); });
+    plan.pending.forEach(function (p) { alerts.push({ lv: 'warn', msg: 'Sugerencia no cargar: ' + (p.group ? p.desc : (fmtN(p.qty) + ' und ' + p.desc)) + ' (cargue ' + p.entrega + ') — ' + p.why + '.' }); });
     plan.issues.unknown.forEach(function (u) { alerts.push({ lv: 'warn', msg: 'El código ' + u.cod + ' (pedido ' + u.pedido + ') no está en el maestro de ítems; no se incluyó.' }); });
     plan.issues.nodims.forEach(function (u) { alerts.push({ lv: 'warn', msg: u.cod + ' ' + u.it.desc + ' no tiene medidas en el maestro; ubicar manualmente (' + fmtN(u.qty) + ' und).' }); });
     var pal = palletSummary(plan.blocks);
     return { looseKg: lk, used: used, kg: kg, L: L, R: R, front: front, back: back, cg: cg, sideDiff: sideDiff, alerts: alerts, pal: pal, palNaive: Math.max(plan.palNaive || 0, pal.total) };
   }
+  // Instructivo: cantidad de tanques acostados por tipo de vehículo. Con varias referencias se suma la fracción que ocupa cada una.
+  function tankVehCheck(plan, alerts) {
+    var tipo = plan.veh.tipo, cnt = {};
+    function addG(g) { g.tanks.forEach(function (t) { var r = tankRef(t.it).ref; if (r) cnt[r] = (cnt[r] || 0) + 1; }); }
+    plan.blocks.forEach(function (b) { b.cells.forEach(function (c) { if (c.kind === 'tanques') addG(c.group); }); if (b.top) addG(b.top.group); });
+    var refs = Object.keys(cnt); if (!refs.length) return;
+    if (!TANK_VEH_MAX[refs[0]][tipo]) return; // sin tabla para este vehículo (cuatromanos, camioneta, otro)
+    var occ = 0, det = [];
+    refs.forEach(function (r) { var mx = TANK_VEH_MAX[r][tipo]; occ += cnt[r] / mx; det.push(cnt[r] + ' ' + TANK_REF_NAME[r] + ' (máx. ' + mx + ')'); });
+    if (occ > 1 + EPS) alerts.push({ lv: 'warn', msg: 'Tanques: ' + det.join(', ') + '. Según la tabla del instructivo para tanques acostados, son más de los que caben en este vehículo (' + Math.round(occ * 100) + ' %).' });
+  }
   function tankCap(g, tag, alerts) {
+    if (g.subs) { g.subs.forEach(function (s) { tankCap(s.g, tag, alerts); }); return; }
     var lim = 0; g.tanks.forEach(function (t) { var m = t.it && t.it.maxU; if (m > 0) lim = lim ? Math.min(lim, m) : m; });
     if (lim && g.tanks.length > lim) alerts.push({ lv: 'error', msg: 'Posición ' + tag + ': hay ' + g.tanks.length + ' tanques anidados y el máximo permitido es ' + lim + '.' });
   }
@@ -1224,7 +1458,7 @@ window.Engine = (function () {
   function fmtN(n) { return typeof n === 'number' ? n.toLocaleString('es-CO', { maximumFractionDigits: 2 }) : n; }
   function fmtKg(k) { return Math.round(k).toLocaleString('es-CO') + ' kg'; }
 
-  return { stb: function () { return ST; }, sepN: sepN, stBase: stBase, maxByHeight: maxByHeight, palletsOf: palletsOf, buildMaster: buildMaster, compute: compute, evaluate: evaluate, cellH: cellH, topH: topH, cellKg: cellKg, blockLen: blockLen, sideTag: sideTag, shortName: shortName, fmtKg: fmtKg, fmtN: fmtN, r2: r2 };
+  return { instrMax: instrMax, alignOff: alignOff, tankRef: tankRef, stb: function () { return ST; }, sepN: sepN, stBase: stBase, maxByHeight: maxByHeight, palletsOf: palletsOf, buildMaster: buildMaster, compute: compute, evaluate: evaluate, cellH: cellH, topH: topH, cellKg: cellKg, blockLen: blockLen, sideTag: sideTag, shortName: shortName, fmtKg: fmtKg, fmtN: fmtN, r2: r2 };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
 /* ===== auth-ui.js ===== */
@@ -1419,14 +1653,21 @@ var ITEMS_RAW = [["T1005025410","CRUCETA DISTRIBUCION 1000 L","COMPLEMENTO",0.09
 var $ = function(id){ return document.getElementById(id); };
 var FT = 0.3048;
 var PRESETS = [
-  {id:'sencillo', name:'Sencillo (20 ft · 10–15 t)', ft:20, kg:15000},
-  {id:'dobletroque', name:'Dobletroque (22 ft · 20 t)', ft:22, kg:20000},
-  {id:'cuatromanos', name:'Cuatromanos (24–30 ft · 30 t)', ft:27, kg:30000},
-  {id:'tractomula', name:'Tractomula (≈38 ft · 36 t)', ft:38, kg:36000},
-  {id:'otro', name:'Otro / medidas manuales', ft:null, kg:null}
+  // Nacional: largos según el instructivo de cargue (Tipos de vehículo); capacidades de referencia
+  {id:'tractomula', dest:'nac', name:'Tractomula con planchón (40 ft · 36 t)', ft:40, kg:36000},
+  {id:'cuatromanos', dest:'nac', name:'Cuatro manos (30 ft · 30 t)', ft:30, kg:30000},
+  {id:'dobletroque', dest:'nac', name:'Doble troque (24 ft · 20 t)', ft:24, kg:20000},
+  {id:'sencillo', dest:'nac', name:'Sencillo (22 ft · 10–15 t)', ft:22, kg:15000},
+  {id:'turbo', dest:'nac', name:'Turbo (14–18 ft · 4,5 t)', ft:16, kg:4500},
+  {id:'camioneta', dest:'nac', name:'Camioneta (8 ft · 1,5 t)', ft:8, kg:1500},
+  // Exportación: tractomula con contenedor. Medidas internas estándar; el alto lo limita el techo.
+  {id:'cont40', dest:'expo', name:"Contenedor 40' (12,03 × 2,35 × 2,39 m · 26,5 t)", L:12.03, W:2.35, H:2.39, kg:26500},
+  {id:'cont40hc', dest:'expo', name:"Contenedor 40' High Cube (12,03 × 2,35 × 2,69 m · 26,5 t)", L:12.03, W:2.35, H:2.69, kg:26500},
+  {id:'cont20', dest:'expo', name:"Contenedor 20' (5,90 × 2,35 × 2,39 m · 28 t)", L:5.90, W:2.35, H:2.39, kg:28000},
+  {id:'otro', dest:'', name:'Otro / medidas manuales', ft:null, kg:null}
 ];
 var EXAMPLE = {
-  veh:{tipo:'tractomula', L:r2(38*FT), W:2, Hs:1.55, Ht:2.6, maxKg:36000, placa:'JYM850', cond:'LUIS DAVID IDARRAGA ARANGO', trans:'C&S LOGISTICA TRANSPORTADORA SAS'},
+  veh:{tipo:'tractomula', L:r2(40*FT), W:2, Hs:1.55, Ht:2.6, maxKg:36000, placa:'JYM850', cond:'LUIS DAVID IDARRAGA ARANGO', trans:'C&S LOGISTICA TRANSPORTADORA SAS'},
   lines:[
     ['52203','T1001007004',100],['52203','T1001007006',500],['52203','T1001007008',900],['52203','SVTS4235002',34903],
     ['52196','T1002007004',200],['52196','T1005027410',6],['52196','T1005008410',6],['52196','T1107013179',6],
@@ -1447,19 +1688,24 @@ function fmt(n,d){ return (+n).toLocaleString('es-CO',{maximumFractionDigits:d==
 function kg(n){ return Math.round(n).toLocaleString('es-CO')+' kg'; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function toast(m){ var t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(function(){t.hidden=true;},2600); }
-function zoneColor(e){ var zs = sortedEnt(); var i = zs.indexOf(e); return 'var(--z'+((i<0?0:i)%5+1)+')'; }
-function sortedEnt(){ var a=[]; Object.keys(S.entregas).forEach(function(p){ var e=S.entregas[p]; if(a.indexOf(e)<0) a.push(e); }); return a.sort(function(x,y){return y-x;}); }
+var NZ = 8;
+function zNum(e){ e = parseInt(e,10); return ((e>0?e:1)-1)%NZ+1; }
+function zoneColor(e){ return 'var(--z'+zNum(e)+')'; }
+function sortedEnt(){ var a=[]; Object.keys(S.entregas).forEach(function(p){ var e=S.entregas[p]; if(a.indexOf(e)<0) a.push(e); }); return a.sort(function(x,y){return x-y;}); }
 
 /* ---------- Entradas ---------- */
 function initInputs(){
-  $('v-tipo').innerHTML = PRESETS.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+'</option>'; }).join('');
+  $('v-dest').addEventListener('click', function(e){
+    var b = e.target.closest('[data-dest]'); if (!b || b.dataset.dest === vehDest()) return;
+    var p = PRESETS.filter(function(x){ return x.dest === b.dataset.dest; })[0];
+    S.veh.dest = b.dataset.dest; applyPreset(p); fillVeh(); recompute(); if (window.Cloud && Cloud.touch) Cloud.touch();
+  });
   var opts = []; Object.keys(S.master).forEach(function(k){ opts.push('<option value="'+esc(k)+'">'+esc(S.master[k].desc)+'</option>'); });
   $('dl-items').innerHTML = opts.join('');
   masterInfo();
   $('v-tipo').addEventListener('change', function(){
     var p = PRESETS.filter(function(x){return x.id===this.value;},this)[0];
-    S.veh.tipo = p.id; if (p.ft){ S.veh.L = r2(p.ft*FT); S.veh.maxKg = p.kg; }
-    fillVeh(); recompute();
+    applyPreset(p); fillVeh(); recompute();
   });
   [['v-L','L'],['v-kg','maxKg'],['v-W','W'],['v-Hs','Hs'],['v-Ht','Ht']].forEach(function(a){
     $(a[0]).addEventListener('input', function(){ var v=parseFloat(this.value); if(v>0){ S.veh[a[1]]=v; $('v-ft').textContent = '≈ '+fmt(S.veh.L/FT,1)+' ft'; recomputeSoon(); } });
@@ -1485,7 +1731,7 @@ function initInputs(){
   $('f-master').addEventListener('change', function(){ if(this.files[0]) importMaster(this.files[0]); this.value=''; });
   $('peso-ref').addEventListener('input', renderPeso);
   $('b-tpl').addEventListener('click', function(){
-    var csv = 'Pedido,Cliente,Codigo,Cantidad,Entrega\n52203,FERRETERIA EL MUNDO,T1001007008,900,1\n52196,FERRETERIA EL MUNDO,T1005008410,6,1\n';
+    var csv = 'Pedido,Cliente,Codigo,Cantidad,Orden de cargue\n52203,FERRETERIA EL MUNDO,T1001007008,900,1\n52196,FERRETERIA EL MUNDO,T1005008410,6,1\n';
     saveFile('plantilla_pedidos_trazo.csv', csv);
   });
   $('t-plano').addEventListener('click', function(){ setView('plano'); });
@@ -1504,7 +1750,21 @@ function masterInfo(){
   var c={L:0,T:0,M:0,N:0,X:0}; Object.keys(S.master).forEach(function(k){ c[S.master[k].tipo]++; });
   $('master-info').innerHTML = 'Maestro: <b>'+esc(S.masterSrc)+'</b><br>'+c.L+' láminas · '+c.T+' tanques · '+c.M+' moldeados · '+c.N+' sin espacio · <span style="color:var(--warn)">'+c.X+' sin medidas</span>';
 }
+function vehDest(){ return S.veh.dest || (/^cont/.test(S.veh.tipo || '') ? 'expo' : 'nac'); }
+function applyPreset(p){
+  if (!p) return;
+  var was = (PRESETS.filter(function(x){ return x.id === S.veh.tipo; })[0] || {}).dest;
+  S.veh.tipo = p.id; if (p.dest) S.veh.dest = p.dest;
+  if (p.H){ S.veh.L = p.L; S.veh.W = p.W; S.veh.Hs = r2(p.H - 0.05); S.veh.Ht = r2(p.H - 0.05); S.veh.maxKg = p.kg; } // contenedor: el techo limita el alto
+  else if (p.ft){
+    S.veh.L = r2(p.ft*FT); S.veh.maxKg = p.kg;
+    if (was === 'expo'){ S.veh.W = 2; S.veh.Hs = 1.55; S.veh.Ht = 2.6; } // vuelve de contenedor a planchón
+  }
+}
 function fillVeh(){
+  var dest = vehDest(); S.veh.dest = dest;
+  document.querySelectorAll('#v-dest [data-dest]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.dest === dest); });
+  $('v-tipo').innerHTML = PRESETS.filter(function(p){ return !p.dest || p.dest === dest; }).map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+'</option>'; }).join('');
   $('v-tipo').value=S.veh.tipo; $('v-L').value=S.veh.L; $('v-kg').value=S.veh.maxKg; $('v-W').value=S.veh.W; $('v-Hs').value=S.veh.Hs; $('v-Ht').value=S.veh.Ht;
   $('v-placa').value=S.veh.placa||''; $('v-cond').value=S.veh.cond||''; $('v-trans').value=S.veh.trans||'';
   $('v-ft').textContent = '≈ '+fmt(S.veh.L/FT,1)+' ft';
@@ -1566,12 +1826,12 @@ function renderEntregas(){
   $('ent-list').innerHTML = peds.length ? peds.map(function(p){
     return '<div class="ent"><span class="dot" style="background:'+zoneColor(S.entregas[p])+'"></span><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>Pedido <b>'+esc(p)+'</b></span>'+
       '<input type="text" id="cli-'+esc(p)+'" data-cli="'+esc(p)+'" value="'+esc(S.clientes[p]||'')+'" placeholder="Cliente" aria-label="Cliente del pedido '+esc(p)+'" style="font-size:12px;padding:4px 6px"></div>'+
-      '<label class="f" style="flex-direction:row;align-items:center;gap:6px">N° <input type="number" min="1" step="1" id="ent-'+esc(p)+'" data-p="'+esc(p)+'" value="'+S.entregas[p]+'"></label></div>';
+      '<label class="f" style="flex-direction:row;align-items:center;gap:6px" title="Número en círculo de la orden impresa (1 = contra el cabezote)">Cargue N° <input type="number" min="1" step="1" id="ent-'+esc(p)+'" data-p="'+esc(p)+'" value="'+S.entregas[p]+'"></label></div>';
   }).join('') : '<span class="hint">Aparecen al agregar pedidos.</span>';
 }
 $('ent-list').addEventListener('change', function(e){
   var pc=e.target.dataset.cli;
-  if (pc){ S.clientes[pc]=e.target.value.trim(); var same=sameClient(pc, S.entregas); if(same){ S.entregas[pc]=S.entregas[same]; toast('Mismo cliente que el pedido '+same+': se carga como una sola entrega'); } renderEntregas(); recompute(); return; }
+  if (pc){ S.clientes[pc]=e.target.value.trim(); var same=sameClient(pc, S.entregas); if(same){ S.entregas[pc]=S.entregas[same]; toast('Mismo cliente que el pedido '+same+': lleva el mismo número de cargue'); } renderEntregas(); recompute(); return; }
   var p=e.target.dataset.p; if(!p) return; var v=parseInt(e.target.value,10); if(v>0){ S.entregas[p]=v; renderEntregas(); recompute(); }
 });
 
@@ -1593,7 +1853,7 @@ function findCols(rows, spec){
 }
 function importOrders(file){
   readSheet(file, function(rows){
-    var f = findCols(rows, { pedido:{re:/pedido|documento|orden de venta/}, cod:{re:/codigo|cod\.?|numero de articulo|articulo|item|material/, req:true}, qty:{re:/cantidad|cant\.?|liberada/, req:true}, ent:{re:/entrega|secuencia/}, cli:{re:/cliente|destinatario|razon social/} });
+    var f = findCols(rows, { pedido:{re:/pedido|documento|orden de venta/}, cod:{re:/codigo|cod\.?|numero de articulo|articulo|item|material/, req:true}, qty:{re:/cantidad|cant\.?|liberada/, req:true}, ent:{re:/orden ?de ?cargue|cargue|secuencia|entrega/}, cli:{re:/cliente|destinatario|razon social/} });
     if (!f){ toast('No encontré columnas de Código y Cantidad en el archivo.'); return; }
     var lines = [], ent = {};
     rows.slice(f.row+1).forEach(function(r){
@@ -1647,7 +1907,7 @@ var _t;
 function recomputeSoon(){ clearTimeout(_t); _t=setTimeout(recompute, 300); }
 function recompute(){
   var lines = S.lines.filter(function(l){ return l.cod && l.qty>0; }).map(function(l){ return {pedido:l.pedido||'-', entrega:S.entregas[String(l.pedido).trim()]||1, cod:l.cod, qty:+l.qty}; });
-  var veh = {L:+S.veh.L, W:+S.veh.W, Hs:+S.veh.Hs, Ht:+S.veh.Ht, maxKg:+S.veh.maxKg};
+  var veh = {L:+S.veh.L, W:+S.veh.W, Hs:+S.veh.Hs, Ht:+S.veh.Ht, maxKg:+S.veh.maxKg, tipo:S.veh.tipo||'', dest:vehDest()};
   var prm = {nest:+S.prm.nest, maxNest:+S.prm.maxNest, minStackH:+S.prm.minStackH, spread:!!S.prm.spread, tolSide:(+S.prm.tolSide)/100, gap:+S.prm.gap||0, minStb:!!S.prm.minStb};
   applyStb(); stbSave(); stbPill();
   var t0 = performance.now();
@@ -1718,7 +1978,7 @@ function pedidosDe(ent){ return Object.keys(S.entregas).filter(function(p){ retu
 function renderPlan(){
   var plan=S.plan, v=plan.veh, PX=46, MINH=78, sel=S.sel;
   var ents = sortedEnt().filter(function(e){ return plan.blocks.some(function(b){ return b.entrega===e; }); });
-  $('legend').innerHTML = ents.map(function(e,i){ return '<span><i class="dot" style="background:'+zoneColor(e)+'"></i>Entrega '+e+(i===0&&ents.length>1?' (última · cabezote)':'')+' · '+esc(pedidosDe(e).join(', '))+'</span>'; }).join('');
+  $('legend').innerHTML = ents.map(function(e,i){ return '<span><i class="dot" style="background:'+zoneColor(e)+'"></i>Cargue '+e+(i===0&&ents.length>1?' (cabezote)':'')+' · '+esc(pedidosDe(e).join(', '))+'</span>'; }).join('');
   $('b-reset').hidden = !S.edited;
   renderSelBar();
   if (!plan.blocks.length){ $('truck').innerHTML = '<div class="cab">CABEZOTE</div><div class="bed"><div class="free" style="height:180px">Agrega pedidos para calcular el trazo</div></div>'; return; }
@@ -1730,18 +1990,20 @@ function renderPlan(){
     var cells = b.cells.map(function(c,ci){
       var w = (c.across/v.W*100), cls='cell'+(isSel('cell',bi,ci)?' sel':'')+(c.kind==='tanques'?' tq':'')+(c.kind==='pilas'?' pl':'');
       var body='', H = Engine.cellH(c)+Engine.topH(c), n=c.layers?c.layers.length:0;
+      function ent(x){ var e = x && x.entrega != null ? x.entrega : c.entrega; return ' style="--ec:'+zoneColor(e)+'" '; }
+      function cg(x){ var e = x && x.entrega != null ? x.entrega : c.entrega; return '<i class="cg" title="Orden de cargue '+e+' · '+esc(pedidosDe(e).join(', '))+'">C'+e+'</i>'; }
       if (c.kind==='arrume') body = c.layers.map(function(l,li){ return {l:l,li:li}; }).reverse().map(function(o){
-        return '<button type="button" class="el'+(isSel('layer',bi,ci,o.li)?' on':'')+'" data-t="layer" data-b="'+bi+'" data-c="'+ci+'" data-i="'+o.li+'" title="Nivel '+(o.li+1)+' de '+n+'"><span>'+fmt(o.l.q,0)+'</span>'+esc(o.l.name)+(n>1?' <small>N'+(o.li+1)+'</small>':'')+'</button>'; }).join('');
-      else if (c.kind==='tanques') body = '<div class="ly">Tanques acostados</div><div class="ly" style="font-weight:500;white-space:normal">'+esc(c.group.label)+'</div>';
-      else body = c.slots.map(function(s,si){ return '<button type="button" class="el'+(isSel('slot',bi,ci,si)?' on':'')+'" data-t="slot" data-b="'+bi+'" data-c="'+ci+'" data-i="'+si+'"><span>'+fmt(s.q,0)+'</span>'+esc(s.name)+'</button>'; }).join('');
-      var tops = (c.top||[]).map(function(s,si){ return '<button type="button" class="el tp'+(isSel('pile',bi,ci,si)?' on':'')+'" data-t="pile" data-b="'+bi+'" data-c="'+ci+'" data-i="'+si+'">▲ <span>'+fmt(s.q,0)+'</span>'+esc(s.name)+'</button>'; }).join('');
+        return '<button type="button" class="el'+(isSel('layer',bi,ci,o.li)?' on':'')+'"'+ent(o.l)+'data-t="layer" data-b="'+bi+'" data-c="'+ci+'" data-i="'+o.li+'" title="Nivel '+(o.li+1)+' de '+n+' · cargue '+(o.l.entrega!=null?o.l.entrega:c.entrega)+'"><span>'+fmt(o.l.q,0)+'</span>'+esc(o.l.name)+(n>1?' <small>N'+(o.li+1)+'</small>':'')+(o.l.mid>0?' <small title="Va sobre estiba intermedia de remonte y soporte (doble arrume)">▭ estiba int.</small>':'')+cg(o.l)+'</button>'; }).join('');
+      else if (c.kind==='tanques') body = '<div class="ly"><span class="cgt">C'+c.entrega+'</span>Tanques acostados</div><div class="ly" style="font-weight:500;white-space:normal">'+esc(c.group.label)+'</div>';
+      else body = c.slots.map(function(s,si){ return '<button type="button" class="el'+(isSel('slot',bi,ci,si)?' on':'')+'"'+ent(s)+'data-t="slot" data-b="'+bi+'" data-c="'+ci+'" data-i="'+si+'"><span>'+fmt(s.q,0)+'</span>'+esc(s.name)+cg(s)+'</button>'; }).join('');
+      var tops = (c.top||[]).map(function(s,si){ return '<button type="button" class="el tp'+(isSel('pile',bi,ci,si)?' on':'')+'"'+ent(s)+'data-t="pile" data-b="'+bi+'" data-c="'+ci+'" data-i="'+si+'">▲ <span>'+fmt(s.q,0)+'</span>'+esc(s.name)+cg(s)+'</button>'; }).join('');
       var tag = (bi+1)+Engine.sideTag(b,ci);
-      return '<div role="button" tabindex="0" class="'+cls+'" style="width:calc('+w+'% - 4px)" data-t="cell" data-b="'+bi+'" data-c="'+ci+'" aria-label="Posición '+tag+'">'+
+      return '<div role="button" tabindex="0" class="'+cls+'" style="width:calc('+w+'% - 4px);--ec:'+zoneColor(c.entrega)+'" data-t="cell" data-b="'+bi+'" data-c="'+ci+'" aria-label="Posición '+tag+'">'+
         (tops?'<div class="tops">'+tops+'</div>':'')+'<div class="body">'+body+'</div><div class="meta">'+tag+' · h '+fmt(H)+' m · '+kg(Engine.cellKg(c))+(function(){ var pc=Engine.palletsOf(c); return pc?' · '+(pc.n>1?pc.n+'× ':'')+esc(pc.t):''; })()+'</div></div>';
     }).join('');
-    var top = b.top ? '<button type="button" class="topband'+(isSel('btop',bi)?' on':'')+'" data-t="btop" data-b="'+bi+'">Encima: '+esc(b.top.label)+' (h '+fmt(Math.max.apply(null,b.cells.map(Engine.cellH).concat([0]))+b.top.h)+' m)</button>' : '';
+    var top = b.top ? '<button type="button" class="topband'+(isSel('btop',bi)?' on':'')+'" style="--zc:'+zoneColor(b.top.entrega)+'" data-t="btop" data-b="'+bi+'">C'+b.top.entrega+' · Encima: '+esc(b.top.label)+' (h '+fmt(Math.max.apply(null,b.cells.map(Engine.cellH).concat([0]))+b.top.h)+' m)</button>' : '';
     var ctrl = '<div class="blk-ctrl"><button type="button" data-mv="-1" data-b="'+bi+'" aria-label="Subir posición '+(bi+1)+'"'+(bi===0?' disabled':'')+'>▲</button><button type="button" data-mv="1" data-b="'+bi+'" aria-label="Bajar posición '+(bi+1)+'"'+(bi===plan.blocks.length-1?' disabled':'')+'>▼</button></div>';
-    bed.push('<div class="blk'+(b.align==='R'?' r':'')+'" style="--zc:'+zc+';height:'+h+'px">'+cells+top+ctrl+'</div>');
+    bed.push('<div class="blk'+(b.align==='R'?' r':b.align==='C'?' c':'')+'" style="--zc:'+zc+';height:'+h+'px">'+cells+top+ctrl+'</div>');
   });
   var free = v.L - S.ev.used;
   if (free > 0.05){ var fh=Math.max(36, free*PX); rul.push('<div class="rl" style="height:'+fh+'px">libre<br>'+fmt(free)+' m</div>'); bed.push('<div class="free" style="height:'+fh+'px">Libre · '+fmt(free)+' m</div>'); }
@@ -1812,15 +2074,16 @@ function tidy(){
       if (c.kind==='arrume'){ c.len=Math.max.apply(null,c.layers.map(function(l){return l.len;})); c.across=Math.max.apply(null,c.layers.map(function(l){return l.across;})); }
       var es=[]; (c.layers||c.slots||[]).concat(c.top||[]).forEach(function(x){ if(x.entrega!=null) es.push(x.entrega); });
       if (c.kind==='tanques') es.push(c.entrega);
-      c.entrega = es.length?Math.max.apply(null,es):c.entrega;
+      c.entrega = es.length?Math.min.apply(null,es):c.entrega;
       return true;
     });
-    if (!b.cells.length && b.top){ var g=b.top.group; b.cells=[{kind:'tanques', group:g, across:g.diam, len:g.len, entrega:b.top.entrega, top:[]}]; b.top=null; }
+    if (!b.cells.length && b.top){ var g=b.top.group; b.cells=[{kind:'tanques', group:g, across:g.across||g.diam, len:g.len, entrega:b.top.entrega, top:[]}]; b.top=null; }
     if (b.top && !b.cells.every(function(c){return c.kind==='arrume';})) toast('Revisa: los tanques de encima quedaron sobre algo que no es lámina.');
   });
   S.plan.blocks = bl.filter(function(b){ return b.cells.length || b.top; });
-  S.plan.blocks.forEach(function(b){ var es=b.cells.map(function(c){return c.entrega;}); if(b.top) es.push(b.top.entrega); b.entrega=Math.max.apply(null,es); });
+  S.plan.blocks.forEach(function(b){ var es=b.cells.map(function(c){return c.entrega;}); if(b.top) es.push(b.top.entrega); b.entrega=Math.min.apply(null,es); });
 }
+function tkLay(g){ var f = []; if (g && g.rows > 1) f.push(g.rows + ' filas lado a lado'); if (g && g.pisos > 1) f.push(g.pisos + ' pisos (el segundo encima de los tanques de abajo)'); return f.length ? ', en ' + f.join(' y ') : ''; }
 function sameSpot(a,b){ return a.t===b.t && a.b===b.b && a.c===b.c && a.i===b.i; }
 function applyEdit(a, t){
   var A=selObj(a), q=S.selQ && A && A.q ? S.selQ : null, partial = q && q < A.q;
@@ -1939,8 +2202,8 @@ var SHEET_CSS = '.sheet{font-family:Arial,Helvetica,sans-serif;color:#111;backgr
  '.sheet .pos{font-size:10px;color:#555}.sheet .top{font-size:11px;font-style:italic;color:#333}.sheet .ent{width:10px;padding:0}'+
  '.sheet .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px}.sheet .sig div{border-top:1px solid #333;padding-top:4px;font-size:11px}'+
  '.sheet .ap{margin-top:10px;font-weight:700;color:#2e7d4f}.sheet h4{margin:12px 0 4px;font-size:12px}.sheet ul{margin:0;padding-left:18px}';
-var ZHEX = ['#0058a5','#c99a00','#bc2f27','#2e7d6b','#6b4fa0'];
-function zHex(e){ var i=sortedEnt().indexOf(e); return ZHEX[(i<0?0:i)%5]; }
+var ZHEX = ['#0058a5','#c99a00','#bc2f27','#2e7d6b','#6b4fa0','#d9661f','#b0357a','#7a5a3a'];
+function zHex(e){ return ZHEX[zNum(e)-1]; }
 function sheetHTML(withSnap){
   var p=S.plan, v=S.veh, now=new Date();
   var rows = p.blocks.map(function(b,bi){
@@ -1957,13 +2220,13 @@ function sheetHTML(withSnap){
     L = cellTxt(c[0])+tops(c[0]); R = c.slice(1).map(function(x){ return cellTxt(x)+tops(x); }).join('<hr style="border:0;border-top:1px dashed #999">');
     return '<tr class="grid"><td class="ent" style="background:'+zHex(b.entrega)+'"></td><td class="pos">'+(bi+1)+'<br>'+fmt(b.len)+' m</td><td>'+L+(tb?tb:'')+'</td><td>'+R+'</td></tr>';
   }).join('');
-  var ents = sortedEnt().map(function(e){ return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px"><i style="display:inline-block;width:10px;height:10px;background:'+zHex(e)+'"></i>Entrega '+e+': '+esc(pedidosDe(e).join(', '))+'</span>'; }).join('');
+  var ents = sortedEnt().map(function(e){ return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px"><i style="display:inline-block;width:10px;height:10px;background:'+zHex(e)+'"></i>Cargue '+e+': '+esc(pedidosDe(e).join(', '))+'</span>'; }).join('');
   var loose = looseList().map(function(x){ return '<li>'+fmt(x.q,0)+' · '+esc(x.desc)+'</li>'; }).join('');
   var pend = p.pending.map(function(x){ return '<li>'+(x.group?esc(x.desc):fmt(x.qty,0)+' · '+esc(x.desc))+' — '+esc(x.why)+'</li>'; }).join('');
   return '<div class="sheet">'+
     '<div class="hd"><div class="lg">TOPTEC<small>Es fácil construir</small></div><div class="tt">TRAZO DE CARGUE</div><div class="cd">LS-RG-09 V2<br><span style="font-weight:400">'+now.toLocaleDateString('es-CO')+'</span></div></div>'+
     '<div class="note">NOTA: RECUERDE TRAZAR LA TOTALIDAD DE PRODUCTOS, MOLDEADOS, TANQUES Y COMERCIALIZADOS Y REPORTAR LAS NOVEDADES EN EL PROCESO DE CARGUE.</div>'+
-    '<table><tr><th>Conductor</th><td>'+esc(v.cond||'')+'</td><th>Placa</th><td>'+esc(v.placa||'')+'</td></tr><tr><th>Transportador</th><td>'+esc(v.trans||'')+'</td><th>Vehículo</th><td>'+esc((PRESETS.filter(function(x){return x.id===v.tipo;})[0]||{name:''}).name.split(' (')[0])+' · '+fmt(v.L)+' m</td></tr>'+
+    '<table><tr><th>Conductor</th><td>'+esc(v.cond||'')+'</td><th>Placa</th><td>'+esc(v.placa||'')+'</td></tr><tr><th>Transportador</th><td>'+esc(v.trans||'')+'</td><th>Vehículo</th><td>'+(vehDest()==='expo'?'<b>EXPORTACIÓN</b> · ':'<b>NACIONAL</b> · ')+esc((PRESETS.filter(function(x){return x.id===v.tipo;})[0]||{name:''}).name.split(' (')[0])+' · '+fmt(v.L)+' m</td></tr>'+
     '<tr><th>Hora inicio</th><td>'+esc(hhmm(S.mu.t0))+'</td><th>Hora fin</th><td>'+esc(hhmm(S.mu.t1))+'</td></tr>'+
     ((S.ev.pal&&S.ev.pal.total)||Engine.stb().gap>0?'<tr><th>Estibas</th><td colspan="3">'+[S.ev.pal&&S.ev.pal.total?'<b>'+S.ev.pal.total+'</b> en total: '+palText(S.ev.pal):'', Engine.stb().gap>0?'espacio de '+fmt(Engine.stb().gap)+' m entre posiciones':''].filter(Boolean).join(' · ')+'</td></tr>':'')+
     '</table>'+
@@ -2018,8 +2281,9 @@ var PHOTO_PROMPT = [
   '- Ignora anotaciones a mano (OK, fechas, firmas, tachones) y la fila de totales.',
   '- Si un dato no se lee con seguridad, pon tu mejor lectura y "dudoso": true en esa línea.',
   '- Del encabezado toma cliente, ciudad, placa, conductor (nombre) y transportador si aparecen; si no, cadena vacía.',
+  '- "ordenCargue" es el número escrito a mano dentro de un círculo junto al pedido (orden de cargue). Si no hay, 0.',
   'Responde SOLO con JSON con esta forma:',
-  '{"ordenes":[{"pedido":"52196","cliente":"FERRETERIA ...","ciudad":"ARJONA","placa":"","conductor":"","transportador":"","lineas":[{"codigo":"T1002007004","descripcion":"CAB FIJO P7 (0.92m) 15G","cantidad":200,"dudoso":false}]}]}'
+  '{"ordenes":[{"pedido":"52196","ordenCargue":2,"cliente":"FERRETERIA ...","ciudad":"ARJONA","placa":"","conductor":"","transportador":"","lineas":[{"codigo":"T1002007004","descripcion":"CAB FIJO P7 (0.92m) 15G","cantidad":200,"dudoso":false}]}]}'
 ].join('\n');
 function hamming(a,b){ if(a.length!==b.length) return 99; var d=0; for(var i=0;i<a.length;i++) if(a[i]!==b[i]) d++; return d; }
 function tokens(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9#.]+/g,' ').trim().split(' ').filter(Boolean); }
@@ -2071,12 +2335,19 @@ function photoReview(data){
       rows.push({pedido:String(o.pedido||'').trim()||'FOTO', cliente:String(o.cliente||'').trim(), cod:m.cod, qty:q, desc:it?it.desc:(l.descripcion||''), fixed:m.fixed, from:m.from, unknown:!it && !/^SV/.test(m.cod), dudoso:!!l.dudoso, sv:/^SV/.test(m.cod), keep:true});
     });
   });
-  photoResult = {ords:ords, rows:rows};
+  var src = (data && data.fuente) || 'la foto';
+  photoResult = {ords:ords, rows:rows, ent:ordDefaults(ords), kgRef:data && data.kgRef};
   var box = $('photo-box');
-  if (!rows.length){ box.innerHTML = '<div class="al warn">No encontré líneas de producto en la foto. Prueba con una foto más cercana y derecha.</div>'; return; }
-  var peds = {}; rows.forEach(function(r){ peds[r.pedido]=r.cliente; });
+  if (!rows.length){ box.innerHTML = '<div class="al warn">No encontré líneas de producto en '+esc(src)+'. '+(data && data.fuente ? 'Revisa que sea la Orden de Cargue de SAP con texto (no escaneada).' : 'Prueba con una foto más cercana y derecha.')+'</div>'; return; }
+  var peds = {}; rows.forEach(function(r){ if(!(r.pedido in peds)) peds[r.pedido]=r.cliente; });
   var flags = rows.filter(function(r){ return r.fixed||r.unknown||r.dudoso; }).length;
-  box.innerHTML = '<div class="row" style="justify-content:space-between"><b>Leído de la foto: '+Object.keys(peds).length+' pedido(s), '+rows.length+' líneas</b></div>'+
+  var cities = {}; ords.forEach(function(o){ if (o.ciudad) cities[String(o.pedido)] = o.ciudad; });
+  box.innerHTML = '<div class="row" style="justify-content:space-between"><b>'+esc(('Leído de '+src).replace('de el ','del '))+': '+Object.keys(peds).length+' pedido(s), '+rows.length+' líneas</b></div>'+
+    '<div class="stack" style="gap:6px"><b style="font-size:13px">Orden de cargue de cada pedido</b><span class="hint">Escribe el número en círculo de la orden impresa: 1 = primero en cargarse, contra el cabezote. Mismo cliente = mismo número.</span>'+
+    '<div class="ent-list">'+Object.keys(peds).map(function(p){
+      return '<div class="ent"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span>Pedido <b>'+esc(p)+'</b></span><span class="hint" style="font-size:12px">'+esc(peds[p]||'Sin cliente')+(cities[p]?' · '+esc(cities[p]):'')+'</span></div>'+
+        '<label class="f" style="flex-direction:row;align-items:center;gap:6px">Cargue N° <input type="number" min="1" step="1" id="ph-e-'+esc(p)+'" data-phe="'+esc(p)+'" value="'+photoResult.ent[p]+'"></label></div>';
+    }).join('')+'</div></div>'+
     '<p class="hint" style="margin:0">Revisa contra la orden impresa antes de agregar. '+(flags?'<span style="color:var(--warn)">'+flags+' línea(s) para verificar.</span>':'Todos los códigos existen en el maestro.')+'</p>'+
     '<div class="tbl-wrap" style="max-height:260px;overflow:auto"><table class="lines"><thead><tr><th></th><th>Pedido</th><th>Código</th><th>Descripción</th><th>Cant.</th></tr></thead><tbody>'+
     rows.map(function(r,i){
@@ -2096,6 +2367,7 @@ $('photo-box').addEventListener('click', function(e){
 });
 $('photo-box').addEventListener('change', function(e){
   if (!photoResult) return; var t=e.target, r;
+  if (t.dataset.phe){ var v=parseInt(t.value,10); if(v>0) photoResult.ent[t.dataset.phe]=v; return; }
   if (t.dataset.ph){ photoResult.rows[+t.dataset.ph].keep = t.checked; }
   if (t.dataset.phq){ photoResult.rows[+t.dataset.phq].qty = parseFloat(t.value)||0; }
   if (t.dataset.phc){ r=photoResult.rows[+t.dataset.phc]; r.cod=t.value.trim().toUpperCase(); var it=S.master[r.cod]; r.unknown=!it && !/^SV/.test(r.cod); r.fixed=false; r.dudoso=false; r.desc=it?it.desc:r.desc; }
@@ -2103,17 +2375,152 @@ $('photo-box').addEventListener('change', function(e){
 function photoApply(replace){
   var rows = photoResult.rows.filter(function(r){ return r.keep && r.qty>0 && r.cod; });
   if (replace){ S.lines=[]; S.entregas={}; S.clientes={}; }
-  rows.forEach(function(r){ S.lines.push({pedido:r.pedido, cod:r.cod, qty:r.qty}); if (r.cliente) S.clientes[r.pedido]=r.cliente; });
-  var o = photoResult.ords[0] || {};
+  rows.forEach(function(r){ S.lines.push({pedido:r.pedido, cod:r.cod, qty:r.qty}); if (r.cliente) S.clientes[r.pedido]=r.cliente; if (photoResult.ent[r.pedido]) S.entregas[r.pedido]=photoResult.ent[r.pedido]; });
+  if (photoResult.kgRef > 0 && (replace || !$('peso-ref').value)) $('peso-ref').value = Math.round(photoResult.kgRef*100)/100;
+  var o = photoResult.ords.filter(function(x){ return x.placa || x.conductor; })[0] || photoResult.ords[0] || {};
   if (replace || !S.veh.placa) { if (o.placa) S.veh.placa = String(o.placa).trim(); }
   if (replace || !S.veh.cond) { if (o.conductor) S.veh.cond = String(o.conductor).trim(); }
   if (replace || !S.veh.trans) { if (o.transportador) S.veh.trans = String(o.transportador).trim(); }
   $('photo-box').hidden = true; photoResult = null;
   fillVeh(); renderLines(); recompute(); setView('plano');
-  toast(rows.length+' líneas agregadas desde la foto');
+  toast(rows.length+' líneas agregadas');
 }
 $('b-photo').addEventListener('click', function(){ $('f-photo').click(); });
 $('f-photo').addEventListener('change', function(){ photoStart(this.files); this.value=''; });
+
+/* ---------- Orden de cargue en PDF (SAP) o texto pegado ---------- */
+// Número de orden de cargue sugerido por pedido: el leído (círculo), el que ya tenía, mismo cliente = mismo número, o el siguiente libre
+function ordDefaults(ords){
+  var ent = {}, cli = {}, used = [];
+  Object.keys(S.entregas).forEach(function(p){ used.push(+S.entregas[p]); });
+  ords.forEach(function(o){ var n = parseInt(o.ordenCargue, 10); if (n > 0) used.push(n); });
+  function next(){ var n = 1; while (used.indexOf(n) >= 0) n++; used.push(n); return n; }
+  function prevOf(c){ var ks = Object.keys(S.entregas).filter(function(k){ return normCli(S.clientes[k]) === c; }); return ks.length ? +S.entregas[ks[0]] : 0; }
+  ords.forEach(function(o){
+    var p = String(o.pedido || '').trim() || 'FOTO'; if (ent[p]) return;
+    var c = normCli(o.cliente), n = parseInt(o.ordenCargue, 10);
+    if (n > 0) ent[p] = n;
+    else if (S.entregas[p]) ent[p] = +S.entregas[p];
+    else if (c && cli[c]) ent[p] = cli[c];
+    else if (c && prevOf(c)) ent[p] = prevOf(c);
+    else ent[p] = next();
+    if (c && !cli[c]) cli[c] = ent[p];
+  });
+  return ent;
+}
+// Números de SAP: "1,850.10" o "10.00"; también "1.850,10"
+function numCO(v){
+  var s = String(v || '').trim(); if (!s || /N\/D/i.test(s)) return 0;
+  if (s.indexOf(',') >= 0 && s.indexOf('.') >= 0) s = s.lastIndexOf('.') > s.lastIndexOf(',') ? s.replace(/,/g, '') : s.replace(/\./g, '').replace(',', '.');
+  else if (s.indexOf(',') >= 0) s = /^\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
+  var x = parseFloat(s); return isFinite(x) ? x : 0;
+}
+// Lee el texto de una o varias órdenes de cargue (formato SAP "Datos De Pedido: 50909" o formato "PEDIDO 2003822")
+function parseOrdenText(pages, fuente){
+  var ords = {}, order = [], head = {}, kgRef = 0;
+  var N = '\\d{1,3}(?:[.,]\\d{3})*(?:[.,]\\d+)?';
+  // Renglón de producto: Código · Descripción · Cantidad · Peso [· Peso total] [· Fecha]. La descripción es "codiciosa" para que
+  // números dentro de ella (TANQUE 500 L, MASILLA 5.8 KG) no se tomen como cantidad.
+  var W = '(?:' + N + '|#N\\/D)', DT = '(?:\\s+\\d{1,4}[\\/.-]\\d{1,2}[\\/.-]\\d{1,4})?';
+  var reSap = new RegExp('^([A-Z]{1,5}\\d{5,}[A-Z0-9]*)\\s+(.+)\\s+(' + N + ')\\s+' + W + DT + '$');
+  var reTres = new RegExp('^([A-Z]{1,5}\\d{5,}[A-Z0-9]*)\\s+(.+)\\s+(' + N + ')\\s+' + W + '\\s+' + W + DT + '$');
+  function get(p){ if (!ords[p]){ ords[p] = { pedido: p, cliente: '', ciudad: '', placa: '', conductor: '', transportador: '', lineas: [] }; order.push(p); } return ords[p]; }
+  pages.forEach(function(lines){
+    var cur = null, pend = [], lastCli = '', lastCity = '', reLine = reSap;
+    lines.forEach(function(raw){
+      var t = String(raw).replace(/\s+/g, ' ').trim(); if (!t) return;
+      var m;
+      if (/PESO\s+UNIT/i.test(t)) { reLine = reTres; return; }
+      if (/^[A-Z]{1,5}\d{5,}/.test(t)){
+        if ((m = t.match(reLine)) || (m = t.match(reLine === reSap ? reTres : reSap))){
+          var q = numCO(m[3]); if (!(q > 0)) return;
+          var l = { codigo: m[1], descripcion: m[2].trim(), cantidad: q };
+          if (cur) cur.lineas.push(l); else pend.push(l);
+        }
+        return;
+      }
+      if ((m = t.match(/Kilogramos\s+Totales\s+Por\s+Orden\s+De\s+Cargue\s*:?\s*([\d.,]+)/i))) { kgRef += numCO(m[1]); return; }
+      if (/Kilogramos\s+Totales/i.test(t)) return;
+      if ((m = t.match(/\bPlaca\s*:?\s*([A-Z]{3}\s?-?\d{2,3}[A-Z]?)\b/i))) head.placa = head.placa || m[1].toUpperCase().replace(/[\s-]/g, '');
+      if ((m = t.match(/Transportadora?\s*:?\s+(.+?)(?:\s+Placa\b.*)?$/i)) || (m = t.match(/^TRANSP\.?\s+(.+)$/i))) head.transportador = head.transportador || m[1].trim();
+      if ((m = t.match(/\bNombre\s*:?\s+(.+?)(?:\s+Tel[eé]fono\b.*)?$/i)) || (m = t.match(/^CONDUCTOR\s+([A-ZÁÉÍÓÚÑ].+)$/i))) head.conductor = head.conductor || m[1].trim();
+      if ((m = t.match(/Datos\s+De\s+Pedido\s*:?\s*(\d{3,})/i)) || (m = t.match(/^PEDIDO\s*:?\s*(\d{3,})\b/i))){
+        cur = get(m[1]);
+        var mc = t.match(/(?:Datos\s+De\s+Pedido|PEDIDO)\s*:?\s*\d{3,}\s+(\d{1,2})$/i); // número del círculo, si viene impreso o escaneado como texto
+        if (mc && !cur.ordenCargue) cur.ordenCargue = +mc[1];
+        if (pend.length){ cur.lineas = pend.concat(cur.lineas); pend = []; }
+        if (lastCli && !cur.cliente){ cur.cliente = lastCli; lastCli = ''; }
+        if (lastCity && !cur.ciudad){ cur.ciudad = lastCity; lastCity = ''; }
+        return;
+      }
+      if ((m = t.match(/^CLIENTE\s*:?\s+(.+?)(?:\s+Tel[eé]fono\b.*)?$/i))){
+        if (cur && !cur.cliente && !cur.lineas.length) cur.cliente = m[1].trim(); else { lastCli = m[1].trim(); cur = null; }
+        return;
+      }
+      if ((m = t.match(/\bCiudad\s*:?\s+(.+)$/i))){ if (cur && !cur.ciudad) cur.ciudad = m[1].trim(); else lastCity = m[1].trim(); return; }
+    });
+    if (pend.length){
+      var o = get(cur ? cur.pedido : String(fuente || 'PDF').replace(/\.[^.]+$/, ''));
+      o.lineas = o.lineas.concat(pend);
+      if (lastCli && !o.cliente) o.cliente = lastCli; if (lastCity && !o.ciudad) o.ciudad = lastCity;
+    }
+  });
+  var out = order.map(function(p){ var o = ords[p]; o.placa = head.placa || ''; o.conductor = head.conductor || ''; o.transportador = head.transportador || ''; return o; })
+    .filter(function(o){ return o.lineas.length; });
+  return { ordenes: out, kgRef: kgRef };
+}
+var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise(function(res, rej){
+    var s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js';
+    s.onload = function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; res(window.pdfjsLib); };
+    s.onerror = function(){ rej(new Error('No se pudo cargar el lector de PDF. Revisa la conexión.')); };
+    document.head.appendChild(s);
+  });
+}
+// Texto de cada página agrupado por renglones (misma altura), de izquierda a derecha
+function pdfPages(file){
+  return loadPdfJs().then(function(lib){ return file.arrayBuffer().then(function(buf){ return lib.getDocument({ data: buf }).promise; }); }).then(function(pdf){
+    var ps = []; for (var i = 1; i <= pdf.numPages; i++) ps.push(pdf.getPage(i).then(function(pg){ return pg.getTextContent(); }));
+    return Promise.all(ps).then(function(cs){
+      return cs.map(function(c){
+        var rows = [];
+        c.items.forEach(function(it){
+          if (!String(it.str).trim()) return;
+          var y = it.transform[5], x = it.transform[4], r = rows.filter(function(r){ return Math.abs(r.y - y) < 3; })[0];
+          if (!r){ r = { y: y, it: [] }; rows.push(r); }
+          r.it.push({ x: x, s: it.str });
+        });
+        rows.sort(function(a, b){ return b.y - a.y; });
+        return rows.map(function(r){ return r.it.sort(function(a, b){ return a.x - b.x; }).map(function(i){ return String(i.s).trim(); }).join(' '); });
+      });
+    });
+  });
+}
+function pdfStart(files){
+  files = Array.prototype.slice.call(files || []); if (!files.length) return;
+  var box = $('photo-box'); box.hidden = false;
+  box.innerHTML = '<b>Leyendo ' + files.length + ' PDF…</b>';
+  Promise.all(files.map(pdfPages)).then(function(all){
+    var pages = []; all.forEach(function(p){ pages = pages.concat(p); });
+    var r = parseOrdenText(pages, files[0].name);
+    r.fuente = files.length > 1 ? files.length + ' PDF' : 'el PDF';
+    photoReview(r);
+  }).catch(function(e){ box.innerHTML = '<div class="al warn">' + esc(e && e.message ? e.message : 'No se pudo leer el PDF.') + '</div>'; });
+}
+$('b-pdf').addEventListener('click', function(){ $('f-pdf').click(); });
+$('f-pdf').addEventListener('change', function(){ pdfStart(this.files); this.value = ''; });
+$('b-paste').addEventListener('click', function(){
+  var box = $('photo-box'); box.hidden = false;
+  box.innerHTML = '<b>Pegar texto de la orden de cargue</b><textarea id="paste-txt" rows="8" style="width:100%;font:12px ui-monospace,monospace" placeholder="Abre el PDF de la orden de cargue, selecciona todo (Ctrl+A), copia (Ctrl+C) y pega aquí (Ctrl+V)."></textarea>' +
+    '<div class="row"><button class="btn sm primary" id="b-paste-go" type="button">Leer</button><button class="btn sm" id="b-photo-cancel" type="button">Cancelar</button></div>';
+  $('paste-txt').focus();
+});
+$('photo-box').addEventListener('click', function(e){
+  if (e.target.id !== 'b-paste-go') return;
+  var r = parseOrdenText([$('paste-txt').value.split(/\r?\n/)], 'TEXTO'); r.fuente = 'el texto pegado'; photoReview(r);
+});
 
 /* ---------- Tipos de estiba (cada referencia tiene el suyo) ---------- */
 var STB_KEY = 'trazo-estibas-v2';
@@ -2192,8 +2599,13 @@ S.mxEdits = {};
 try { S.mxEdits = JSON.parse(localStorage.getItem(MX_KEY) || '{}') || {}; } catch(e){ S.mxEdits = {}; }
 function applyMxEdits(){
   // vuelve al valor del maestro y aplica las restricciones cargadas
-  Object.keys(S.master).forEach(function(k){ var it = S.master[k]; if (it.maxU0 == null) it.maxU0 = it.maxU || 0; it.maxU = it.maxU0; });
-  Object.keys(S.mxEdits).forEach(function(k){ if (S.master[k]) S.master[k].maxU = Math.max(0, Math.floor(+S.mxEdits[k] || 0)); });
+  // orden: valor del maestro → instructivo de cargue (tabla 3.1.6) → lo que el admin edite
+  Object.keys(S.master).forEach(function(k){
+    var it = S.master[k]; if (it.maxU0 == null) it.maxU0 = it.maxU || 0;
+    var ins = Engine.instrMax(it);
+    it.maxU = it.maxU0 || ins.u1; it.maxU2 = ins.u2; it.maxSrc = it.maxU0 ? 'maestro' : (ins.u1 ? 'instructivo' : ''); it.maxNote = ins.src;
+  });
+  Object.keys(S.mxEdits).forEach(function(k){ var it = S.master[k]; if (!it) return; it.maxU = Math.max(0, Math.floor(+S.mxEdits[k] || 0)); it.maxSrc = 'admin'; if (it.maxU2 > it.maxU) it.maxU2 = it.maxU; });
 }
 function saveMx(){ try { localStorage.setItem(MX_KEY, JSON.stringify(S.mxEdits)); } catch(e){} if (Cloud) Cloud.pushCfg('restricciones'); }
 function setMx(cod, v){ var it = S.master[cod]; if (!it) return false; v = Math.max(0, Math.floor(+v || 0)); it.maxU = v; S.mxEdits[cod] = v; return true; }
@@ -2217,7 +2629,8 @@ function renderMx(){
     var ph = porAltura(it);
     return '<tr><td class="num" style="font-size:11.5px">' + esc(it.cod) + '</td><td class="d" title="' + esc(it.desc + ' · ' + MX_TIPO[it.tipo]) + '">' + esc(it.desc) + '</td>' +
       '<td class="num" style="color:var(--muted)">' + (ph == null ? '—' : fmt(ph, 0)) + '</td>' +
-      '<td><input type="number" min="0" step="1" data-mx="' + esc(it.cod) + '" value="' + (it.maxU > 0 ? it.maxU : '') + '" placeholder="—" style="width:70px" aria-label="Máximo de unidades de ' + esc(it.desc) + '"></td>' +
+      '<td style="white-space:nowrap"><input type="number" min="0" step="1" data-mx="' + esc(it.cod) + '" value="' + (it.maxU > 0 ? it.maxU : '') + '" placeholder="—" style="width:70px" aria-label="Máximo de unidades de ' + esc(it.desc) + '"' + (it.maxNote ? ' title="Instructivo: ' + esc(it.maxNote) + '"' : '') + '>' +
+        (it.maxSrc === 'instructivo' ? ' <span class="tag" title="' + esc(it.maxNote) + '">instructivo</span>' : it.maxSrc === 'admin' ? ' <span class="tag">admin</span>' : '') + (it.maxU2 > 0 ? ' <small class="hint" title="Máximo de cada arrume cuando van dos, uno sobre otro, con estiba intermedia">2 arr.: ' + it.maxU2 + '</small>' : '') + '</td>' +
       '<td>' + (it.tipo === 'T' ? '<span class="hint">—</span>' : '<select data-stbi="' + esc(it.cod) + '" style="min-width:110px;padding:4px" aria-label="Estiba de ' + esc(it.desc) + '">' + stbOptions(Object.prototype.hasOwnProperty.call(S.stbEdits, it.cod) ? S.stbEdits[it.cod] : '', true) + '</select>') + '</td></tr>';
   }).join('') + (list.length > MX_ROWS ? '<tr><td colspan="5" class="hint" style="padding:8px">Se muestran ' + MX_ROWS + ' de ' + list.length + '. Usa el buscador para encontrar el resto.</td></tr>' : '') ||
     '<tr><td colspan="5" class="hint" style="padding:12px">' + (f === 'ped' ? 'El pedido actual no tiene láminas, moldeados ni tanques.' : 'Sin ítems para este filtro.') + '</td></tr>';
@@ -2238,8 +2651,8 @@ $('mx-body').addEventListener('change', function(e){
   stbSave(); renderStbTipos(); recompute();
 });
 $('b-mx-clr').addEventListener('click', function(){
-  if (!confirm('¿Quitar todos los límites de unidades por arrume guardados en este navegador?')) return;
-  Object.keys(S.mxEdits).forEach(function(k){ if (S.master[k]) S.master[k].maxU = 0; }); S.mxEdits = {}; saveMx(); renderMx(); recompute(); toast('Restricciones borradas');
+  if (!confirm('¿Quitar los límites de unidades por arrume que cargó el administrador? Se vuelve a los del instructivo de cargue.')) return;
+  S.mxEdits = {}; applyMxEdits(); saveMx(); renderMx(); recompute(); toast('Restricciones del admin borradas; quedan las del instructivo');
 });
 $('b-mx-imp').addEventListener('click', function(){ $('f-mx').click(); });
 $('f-mx').addEventListener('change', function(){
@@ -2311,7 +2724,7 @@ var V3 = (function(){
   var play = { on: false, step: 0, n: 0, last: 0 }, STEP_MS = 420, BED = 1.15, stripeTex = null;
 
   function cssv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-  function zIdx(e){ var i = sortedEnt().indexOf(e); return (i < 0 ? 0 : i) % 5 + 1; }
+  function zIdx(e){ return zNum(e); }
   function zcol(e){ return new THREE.Color(cssv('--z' + zIdx(e)) || '#0058a5'); }
   function std(c, r, m){ return new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: r == null ? .6 : r, metalness: m || 0 }); }
   function stripes(){
@@ -2416,6 +2829,8 @@ var V3 = (function(){
     it.objs.push(m); meshes.push(m); loadG.add(m); return m;
   }
   function addTanks(it, g, xc, yb, z0){
+    // unidad con filas (lado a lado) y pisos (uno sobre otro)
+    if (g.subs){ g.subs.forEach(function(s){ addTanks(it, s.g, xc + (s.r - (g.rows - 1) / 2) * g.diam, yb + s.p * g.diam, z0); }); return; }
     var r0 = g.diam / 2, nest = +S.plan.prm.nest || .15, a0 = g.tanks[0].alto;
     var rim = std('#1b1b1b', .6);
     g.tanks.forEach(function(t, k){
@@ -2428,13 +2843,14 @@ var V3 = (function(){
     });
   }
   // Estibas de madera: si el tipo trae largo/ancho se dibujan las piezas necesarias, si no una sola base
-  function pallets(x0, across, z0, len, h, el, ea){
+  function pallets(x0, across, z0, len, h, el, ea, yb){
+    if (yb == null) yb = BED;
     var nL = el > 0 ? Math.ceil(len / el - 1e-6) : 1, nA = ea > 0 ? Math.ceil(across / ea - 1e-6) : 1, out = [];
     var sl = len / nL, sa = across / nA;
     for (var i = 0; i < nL; i++) for (var j = 0; j < nA; j++){
       var pl = Math.max(.05, Math.min(el > 0 ? el : sl, sl) - .04), pa = Math.max(.05, Math.min(ea > 0 ? ea : sa, sa) - .03);
       var m = new THREE.Mesh(new THREE.BoxGeometry(pa, h, pl), WOOD);
-      m.position.set(x0 + sa * j + sa / 2, BED + h / 2, z0 + sl * i + sl / 2); m.castShadow = m.receiveShadow = true; m.userData.by = m.position.y;
+      m.position.set(x0 + sa * j + sa / 2, yb + h / 2, z0 + sl * i + sl / 2); m.castShadow = m.receiveShadow = true; m.userData.by = m.position.y;
       m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), EDGE));
       loadG.add(m); out.push(m);
     }
@@ -2446,7 +2862,7 @@ var V3 = (function(){
       var cols = Math.max(1, Math.floor((c.across + .02) / w)), col = k % cols, row = Math.floor(k / cols);
       var mat = std(zcol(s.entrega).lerp(WHITE, .38).getStyle(), .5);
       var it = item({ sel: { t: kind, b: bi, c: ci, i: k }, ent: s.entrega, tag: tag, mat: mat, title: fmt(s.q, 0) + ' × ' + s.name,
-        rows: [['Posición', tag + (kind === 'pile' ? ' · encima del arrume' : ' · en piso')], ['Tipo', 'Moldeado (pila)'], ['Altura de la pila', fmt(s.h) + ' m'], ['Peso', kg(s.kg)], ['Entrega', s.entrega]] });
+        rows: [['Posición', tag + (kind === 'pile' ? ' · encima del arrume' : ' · en piso')], ['Tipo', 'Moldeado (pila)'], ['Altura de la pila', fmt(s.h) + ' m'], ['Peso', kg(s.kg)], ['Orden de cargue', s.entrega]] });
       var e = kind === 'slot' && s.est > 0 ? s.est : 0, px = cx + col * w, pz = z0 + row * l;
       if (e > 0){ it.objs = it.objs.concat(pallets(px, w, pz, l, e, 0, 0)); it.rows.splice(2, 0, ['Estiba', (s.en || 'Estiba') + ' · ' + fmt(e) + ' m']); }
       var over = (yb - BED) + e + s.h > Hs + .005;
@@ -2465,7 +2881,7 @@ var V3 = (function(){
     var gap = opt.exp ? .45 : 0;
     p.blocks.forEach(function(b, bi){
       var z0 = b.x0 + bi * gap, acr = 0; b.cells.forEach(function(c){ acr += c.across; });
-      var off = b.align === 'R' ? Math.max(0, W - acr) : 0, xl = -W / 2 + off, maxH = 0;
+      var off = Engine.alignOff(b, W, acr), xl = -W / 2 + off, maxH = 0;
       b.cells.forEach(function(c, ci){
         var tag = (bi + 1) + Engine.sideTag(b, ci), cx = xl;
         if (c.kind === 'arrume'){
@@ -2479,11 +2895,15 @@ var V3 = (function(){
             var mat = std(col.getStyle(), .72);
             if (l.sub === 'O'){ var t = stripes().clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, l.across / .177), 1); mat.map = t; }
             var it = item({ sel: { t: 'layer', b: bi, c: ci, i: li }, ent: l.entrega, tag: tag, mat: mat, title: fmt(l.q, 0) + ' × ' + l.name,
-              rows: [['Posición', tag + ' · nivel ' + (li + 1) + ' de ' + c.layers.length], ['Tipo', l.sub === 'O' ? 'Teja ondulada' : (l.sub === 'P' ? 'Placa plana' : 'Lámina')], ['Alto del nivel', fmt(l.h) + ' m'], ['Medidas', fmt(l.len) + ' × ' + fmt(l.across) + ' m'], ['Peso', kg(l.kg)], ['Entrega', l.entrega]] });
-            addBox(it, l.across - .02, l.h, l.len - .02, cx + l.across / 2, y + l.h / 2, z0 + l.len / 2, (y - BED) + l.h > v.Hs + .005);
+              rows: [['Posición', tag + ' · nivel ' + (li + 1) + ' de ' + c.layers.length], ['Tipo', l.sub === 'O' ? 'Teja ondulada' : (l.sub === 'P' ? 'Placa plana' : 'Lámina')], ['Alto del nivel', fmt(l.h) + ' m'], ['Medidas', fmt(l.len) + ' × ' + fmt(l.across) + ' m'], ['Peso', kg(l.kg)], ['Orden de cargue', l.entrega]] });
+            var midMeshes = null;
+            if (l.mid > 0){ midMeshes = pallets(cx, c.across, z0, c.len, l.mid, l.el, l.ea, y); y += l.mid; } // estiba intermedia del doble arrume
+            var lh = l.h - (l.mid || 0);
+            addBox(it, l.across - .02, lh, l.len - .02, cx + l.across / 2, y + lh / 2, z0 + l.len / 2, (y - BED) + lh > v.Hs + .005);
+            if (midMeshes){ it.objs = it.objs.concat(midMeshes); it.rows.splice(2, 0, ['Estiba intermedia', 'Doble arrume · ' + fmt(l.mid) + ' m']); }
             var ns = Engine.sepN(l);
             if (ns > 0 && l.es > 0){ // listones separadores dentro del arrume
-              var unitH = (l.h - ns * l.es) / l.q;
+              var unitH = (lh - ns * l.es) / l.q;
               for (var s2 = 1; s2 <= ns; s2++){
                 var ys = y + s2 * l.ec * unitH + (s2 - 1) * l.es;
                 var sl = new THREE.Mesh(new THREE.BoxGeometry(l.across + .03, l.es, Math.max(.05, l.len - .1)), WOOD);
@@ -2493,7 +2913,7 @@ var V3 = (function(){
             }
             if (li === 0 && estMeshes){ it.objs = it.objs.concat(estMeshes); estMeshes = null; } // las estibas aparecen con el primer nivel en la simulación
             if (li === 0 && eb > 0) it.rows.splice(2, 0, ['Estiba', (l0.en || 'Estiba') + ' · ' + fmt(eb) + ' m' + ((Engine.palletsOf(c) || {}).n > 1 ? ' · ' + Engine.palletsOf(c).n + ' estibas' : '')]);
-            y += l.h;
+            y += lh;
           });
           maxH = Math.max(maxH, y - BED);
           piles(c.top || [], 'pile', c, cx, z0, y, bi, ci, tag, v.Hs);
@@ -2502,7 +2922,7 @@ var V3 = (function(){
         } else if (c.kind === 'tanques'){
           var g = c.group;
           var it2 = item({ sel: { t: 'cell', b: bi, c: ci }, ent: c.entrega, tag: tag, mat: std(zcol(c.entrega).getStyle(), .45, .05), title: g.label,
-            rows: [['Posición', tag + ' · en piso'], ['Tipo', 'Tanques acostados y anidados'], ['Unidades', g.tanks.length], ['Diámetro', fmt(g.diam) + ' m'], ['Largo del grupo', fmt(g.len) + ' m'], ['Peso', kg(g.kg)], ['Entrega', c.entrega]] });
+            rows: [['Posición', tag + ' · en piso'], ['Tipo', 'Tanques acostados y anidados'], ['Unidades', g.tanks.length], ['Diámetro', fmt(g.diam) + ' m'], ['Largo del grupo', fmt(g.len) + ' m'], ['Peso', kg(g.kg)], ['Orden de cargue', c.entrega]] });
           addTanks(it2, g, cx + c.across / 2, BED, z0);
         }
         xl += c.across;
@@ -2510,10 +2930,10 @@ var V3 = (function(){
       if (b.top){
         var g2 = b.top.group, base = 0; b.cells.forEach(function(c){ base = Math.max(base, Engine.cellH(c)); });
         var it3 = item({ sel: { t: 'btop', b: bi }, ent: b.top.entrega, tag: String(bi + 1), mat: std(zcol(b.top.entrega).getStyle(), .45, .05), title: b.top.label,
-          rows: [['Posición', (bi + 1) + ' · encima de las láminas'], ['Tipo', 'Tanques acostados y anidados'], ['Unidades', g2.tanks.length], ['Altura total', fmt(base + b.top.h) + ' m (máx. ' + fmt(v.Ht) + ')'], ['Peso', kg(b.top.kg)], ['Entrega', b.top.entrega]] });
+          rows: [['Posición', (bi + 1) + ' · encima de las láminas'], ['Tipo', 'Tanques acostados y anidados'], ['Unidades', g2.tanks.length], ['Altura total', fmt(base + b.top.h) + ' m (máx. ' + fmt(v.Ht) + ')'], ['Peso', kg(b.top.kg)], ['Orden de cargue', b.top.entrega]] });
         addTanks(it3, g2, -W / 2 + off + acr / 2, BED + base, z0);
       }
-      label(String(bi + 1), new THREE.Vector3(W / 2 + .5, BED + .05, z0 + b.len / 2), 'n', 'var(--z' + zIdx(b.entrega) + ')');
+      label((bi + 1) + ' · C' + b.entrega, new THREE.Vector3(W / 2 + .5, BED + .05, z0 + b.len / 2), 'n', 'var(--z' + zIdx(b.entrega) + ')');
     });
     guides(v); cgMark(v);
     var blank = !p.blocks.length; $('v3-msg').hidden = !blank; $('v3-msg').textContent = blank ? 'Agrega pedidos para ver el cargue en 3D' : '';
@@ -2588,8 +3008,8 @@ var V3 = (function(){
   }
   function renderEnts(){
     var ents = sortedEnt().filter(function(e){ return items.some(function(it){ return it.ent === e; }); });
-    $('v3-ents').innerHTML = ents.length > 0 ? '<span class="hint">Entregas:</span>' + ents.map(function(e){
-      return '<button type="button" class="chip" data-ent="' + e + '" aria-pressed="' + !hidden[e] + '"><i class="dot" style="background:var(--z' + zIdx(e) + ')"></i>Entrega ' + e + ' · ' + esc(pedidosDe(e).join(', ')) + '</button>';
+    $('v3-ents').innerHTML = ents.length > 0 ? '<span class="hint">Orden de cargue:</span>' + ents.map(function(e){
+      return '<button type="button" class="chip" data-ent="' + e + '" aria-pressed="' + !hidden[e] + '"><i class="dot" style="background:var(--z' + zIdx(e) + ')"></i>Cargue ' + e + ' · ' + esc(pedidosDe(e).join(', ')) + '</button>';
     }).join('') : '';
   }
   function applyFilter(){
@@ -2751,12 +3171,12 @@ function muSteps(){
       var sn = sideName(b, ci), pos = 'Posición ' + (bi + 1) + (sn ? ' · ' + sn : '');
       function add(o){ o.b = bi; o.c = ci; if (o.ent == null) o.ent = c.entrega; out.push(o); }
       if (c.kind === 'arrume'){
-        var pc = Engine.palletsOf(c);
+        var pc = Engine.palletsOf(c); if (pc && pc.mid) pc = { n: pc.n / (1 + pc.mid), t: pc.t };
         if (pc) add({ k: bi + '.' + ci + '.e', pos: pos, title: 'Colocar ' + (pc.n > 1 ? pc.n + ' × ' : '') + pc.t, det: 'Estiba de ' + fmt(Engine.stBase(c)) + ' m de alto, para un arrume de ' + fmt(c.len) + ' × ' + fmt(c.across) + ' m.' + (pc.n > 1 ? ' Repártelas a lo largo del arrume.' : '') });
         c.layers.forEach(function(l, li){
           var ns = Engine.sepN(l);
           add({ k: bi + '.' + ci + '.l' + li, pos: pos + (c.layers.length > 1 ? ' · nivel ' + (li + 1) : ''), q: l.q, name: l.name, cod: l.cod, ent: l.entrega,
-            det: (li === 0 ? 'Base del arrume.' : 'Va encima del nivel ' + li + '.') + (ns ? ' Pon un listón cada ' + l.ec + ' unidades (' + ns + ' listón' + (ns > 1 ? 'es' : '') + ').' : '') + (l.mx > 0 ? ' Máximo ' + fmt(l.mx, 0) + ' por arrume.' : ''),
+            det: (li === 0 ? 'Base del arrume.' : (l.mid > 0 ? 'Doble arrume: primero pon la estiba intermedia de remonte y soporte sobre el nivel ' + li + ', luego este arrume encima.' : 'Va encima del nivel ' + li + '.')) + (ns ? ' Pon un listón cada ' + l.ec + ' unidades (' + ns + ' listón' + (ns > 1 ? 'es' : '') + ').' : '') + (c.layers.some(function(x){ return x.mid > 0; }) && l.mx2 > 0 ? ' Máximo ' + fmt(l.mx2, 0) + ' por arrume cuando van dos.' : (l.mx > 0 ? ' Máximo ' + fmt(l.mx, 0) + ' por arrume.' : '')),
             facts: ['Alto ' + fmt(l.h) + ' m', 'Peso ' + kg(l.kg), fmt(l.len) + ' × ' + fmt(l.across) + ' m'] });
         });
         if (c.top && c.top.length) add({ k: bi + '.' + ci + '.t', pos: pos + ' · encima', title: 'Encima: ' + groupTop(c.top), det: 'Moldeados en pilas encima del arrume (' + c.top.length + ' pila' + (c.top.length > 1 ? 's' : '') + ').', facts: ['Peso ' + kg(c.top.reduce(function(s, x){ return s + x.kg; }, 0))] });
@@ -2764,10 +3184,10 @@ function muSteps(){
         var pp = Engine.palletsOf(c);
         add({ k: bi + '.' + ci + '.p', pos: pos, title: groupTop(c.slots), det: 'Moldeados en pilas sobre el piso (' + c.slots.length + ' pila' + (c.slots.length > 1 ? 's' : '') + ')' + (pp ? ', sobre ' + (pp.n > 1 ? pp.n + ' × ' : '') + pp.t : '') + '.', facts: ['Peso ' + kg(Engine.cellKg(c))] });
       } else if (c.kind === 'tanques'){
-        add({ k: bi + '.' + ci + '.q', pos: pos, title: c.group.label, det: 'Tanques acostados y anidados (uno dentro de otro), sobre el piso.', facts: ['Diámetro ' + fmt(c.group.diam) + ' m', 'Largo ' + fmt(c.group.len) + ' m', 'Peso ' + kg(c.group.kg)] });
+        add({ k: bi + '.' + ci + '.q', pos: pos, title: c.group.label, det: 'Tanques acostados y anidados (uno dentro de otro), sobre el piso' + tkLay(c.group) + '.', facts: ['Diámetro ' + fmt(c.group.diam) + ' m', 'Largo ' + fmt(c.group.len) + ' m', 'Peso ' + kg(c.group.kg)] });
       }
     });
-    if (b.top) out.push({ k: bi + '.top', b: bi, c: -1, top: true, ent: b.top.entrega, pos: 'Posición ' + (bi + 1) + ' · encima', title: b.top.label, det: 'Tanques acostados y anidados encima de las láminas de esta posición.', facts: ['Peso ' + kg(b.top.kg)] });
+    if (b.top) out.push({ k: bi + '.top', b: bi, c: -1, top: true, ent: b.top.entrega, pos: 'Posición ' + (bi + 1) + ' · encima', title: b.top.label, det: 'Tanques acostados y anidados encima de las láminas de esta posición' + tkLay(b.top.group) + (b.top.entrega > b.entrega ? '. Son del cargue ' + b.top.entrega + ': se suben al final y se bajan antes de descargar las láminas de abajo' : '') + '.', facts: ['Peso ' + kg(b.top.kg)] });
   });
   out.push({ k: 'post', b: -1, pos: 'Al terminar', title: 'Amarrar, carpar y entregar', foto: 'despues',
     det: 'Asegura con eslingas y carpa.' + (loose.length ? ' Entrega en mano al conductor: ' + loose.map(function(x){ return fmt(x.q, 0) + ' ' + x.desc; }).join(', ') + '.' : '') });
@@ -2799,7 +3219,7 @@ function renderMuelle(){
   $('mu-cnt').textContent = d + '/' + n;
   var tipo = (PRESETS.filter(function(x){ return x.id === S.veh.tipo; })[0] || { name: 'Vehículo' }).name.split(' (')[0];
   $('mu-veh').textContent = (S.veh.placa ? 'Placa ' + S.veh.placa + ' · ' : '') + tipo;
-  $('mu-sub').textContent = sortedEnt().map(function(e){ return 'Entrega ' + e + ': ' + pedidosDe(e).join(', '); }).join(' · ') + (S.veh.cond ? ' · Conductor: ' + S.veh.cond : '');
+  $('mu-sub').textContent = sortedEnt().map(function(e){ return 'Cargue ' + e + ': ' + pedidosDe(e).join(', '); }).join(' · ') + (S.veh.cond ? ' · Conductor: ' + S.veh.cond : '');
   $('mu-bar').style.width = (n ? d / n * 100 : 0) + '%';
   $('mu-progl').textContent = n ? d + ' de ' + n + ' pasos' : '';
   var card = $('mu-card');
@@ -2839,7 +3259,7 @@ function renderMuelle(){
     }).join('');
     var top = '';
     if (b.top){ var ts = st.filter(function(s){ return s.b === bi && s.top; })[0], tst = ts ? (cur === ts ? 'cur' : (S.mu.done[ts.k] ? 'ok' : '')) : ''; top = '<span class="mu-topm ' + tst + '" style="--zc:' + zoneColor(b.top.entrega) + '">▲ tanques</span>'; }
-    return '<div class="mu-row' + (b.align === 'R' ? ' r' : '') + '" style="height:' + h + 'px">' + cells + top + '</div>';
+    return '<div class="mu-row' + (b.align === 'R' ? ' r' : b.align === 'C' ? ' c' : '') + '" style="height:' + h + 'px">' + cells + top + '</div>';
   }).join('') + '<div class="tailm">COLA</div>';
   // Lista completa
   $('mu-list').innerHTML = st.map(function(s, i){
@@ -3172,13 +3592,13 @@ var Cloud = window.Cloud = (function(){
   };
 
   /* --- Trazos --- */
-  var VEH0 = { tipo: 'tractomula', L: 11.58, W: 2, Hs: 1.55, Ht: 2.6, maxKg: 36000, placa: '', cond: '', trans: '' };
+  var VEH0 = { tipo: 'tractomula', L: 12.19, W: 2, Hs: 1.55, Ht: 2.6, maxKg: 36000, placa: '', cond: '', trans: '' };
   function estado(){ if (!S.approved) return 'borrador'; return MU.steps.length && muDoneN() === MU.steps.length ? 'cargado' : 'aprobado'; }
   function muJSON(){ return JSON.stringify({ sig: S.mu.sig, done: S.mu.done, notes: S.mu.notes, cur: S.mu.cur, t0: S.mu.t0, t1: S.mu.t1 }); }
   function docData(){
     var peds = Object.keys(S.entregas), placa = String(S.veh.placa || '').toUpperCase().trim();
     return {
-      placa: placa, conductor: S.veh.cond || '', transportador: S.veh.trans || '', pedidos: peds, clientes: S.clientes, entregas: S.entregas,
+      placa: placa, conductor: S.veh.cond || '', transportador: S.veh.trans || '', pedidos: peds, clientes: S.clientes, entregas: S.entregas, ordenCab: true,
       lines: S.lines.map(function(l){ return { pedido: String(l.pedido || ''), cod: String(l.cod || ''), qty: +l.qty || 0 }; }), veh: S.veh,
       planJSON: JSON.stringify(S.plan), baseJSON: JSON.stringify(S.base), edited: !!S.edited, approved: S.approved || null,
       kg: Math.round(S.ev.kg || 0), largo: Engine.r2(S.ev.used || 0), estibas: (S.ev.pal || {}).total || 0,
@@ -3255,9 +3675,12 @@ var Cloud = window.Cloud = (function(){
       api.loading = true;
       S.veh = Object.assign(JSON.parse(JSON.stringify(VEH0)), d.veh || {}); S.lines = (d.lines || []).map(function(l){ return { pedido: l.pedido, cod: l.cod, qty: l.qty }; });
       S.entregas = d.entregas || {}; S.clientes = d.clientes || {};
-      fillVeh(); renderLines();
-      S.entregas = d.entregas || S.entregas; renderEntregas();
-      S.plan = JSON.parse(d.planJSON); S.base = d.baseJSON ? JSON.parse(d.baseJSON) : JSON.parse(d.planJSON);
+      // Trazos guardados antes de usar el orden de cargue (1 = cabezote) traían la numeración al revés
+      var flip = function(v){ return v; };
+      if (!d.ordenCab){ var mx = 0; Object.keys(S.entregas).forEach(function(k){ mx = Math.max(mx, +S.entregas[k] || 0); }); flip = function(v){ return mx + 1 - v; }; Object.keys(S.entregas).forEach(function(k){ S.entregas[k] = flip(+S.entregas[k]); }); }
+      var revive = function(k, v){ return k === 'entrega' && typeof v === 'number' ? flip(v) : v; };
+      fillVeh(); renderLines(); renderEntregas();
+      S.plan = JSON.parse(d.planJSON, revive); S.base = d.baseJSON ? JSON.parse(d.baseJSON, revive) : JSON.parse(d.planJSON, revive);
       S.edited = !!d.edited; S.approved = d.approved || null; S.sel = null; S.selQ = null; S.calcMs = 0; S.aiReview = d.ai || null;
       S.fotos = {}; S.fotosX = []; resetMu();
       afterChange();
